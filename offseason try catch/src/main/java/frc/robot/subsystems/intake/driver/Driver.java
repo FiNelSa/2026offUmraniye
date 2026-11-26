@@ -28,8 +28,8 @@ public class Driver {
     private final MotionMagicVoltage motionOut;
 
     public Driver() {
-        leftMotor = new TalonFX(MOTORL_ID);
-        rightMotor = new TalonFX(MOTORR_ID);
+        leftMotor = new TalonFX(MOTORL_ID, "rio");
+        rightMotor = new TalonFX(MOTORR_ID, "rio");
 
         leftMotor.getConfigurator().apply(DriverConfig.config());
         rightMotor.getConfigurator().apply(DriverConfig.config());
@@ -73,8 +73,6 @@ public class Driver {
             else
                 drive(SETPOINTS[OPEN_INDEX]);
         }
-        SmartDashboard.putNumber("intake/driver/Position", position());
-        SmartDashboard.putNumber("intake/driver/Current", current());
     }
 
     public void shake(){
@@ -86,19 +84,20 @@ public class Driver {
         drive2Target();
     }
 
-    private void drive() {
+    public void drive() {
         leftMotor.setControl(motionOut.withPosition(SETPOINTS[index]));
     }
 
-    private void drive(Double position) {
+    public void drive(Double position) {
         leftMotor.setControl(motionOut.withPosition(position));
+        SmartDashboard.putNumber("intake/driver/Current", current());
     }
 
     private Double current() {
         return leftMotor.getStatorCurrent().refresh().getValueAsDouble();
     }
 
-    private Double position() {
+    public Double position() {
         return leftMotor.getPosition().refresh().getValueAsDouble();
     }
 

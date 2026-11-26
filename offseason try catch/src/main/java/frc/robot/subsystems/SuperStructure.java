@@ -10,6 +10,7 @@ import edu.wpi.first.wpilibj.DriverStation.Alliance;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import frc.robot.Constants;
 import frc.robot.lib.Subsystem;
+import frc.robot.subsystems.drive.CommandSwerveDrivetrain;
 import frc.robot.subsystems.hood.HoodSubsystem;
 import frc.robot.subsystems.intake.IntakeSubsystem;
 import frc.robot.subsystems.midPoint.MidSubsystem;
@@ -20,6 +21,12 @@ import frc.robot.subsystems.turret.TurretSubsystem;
 public class SuperStructure extends Subsystem {
 
   private static SuperStructure instance;
+
+  private final HoodSubsystem hoodSubsystem = HoodSubsystem.getInstance();
+  private final IntakeSubsystem intakeSubsystem = IntakeSubsystem.getInstance();
+  private final MidSubsystem midSubsystem = MidSubsystem.getInstance();
+  private final ShooterSubsystem shooterSubsystem = ShooterSubsystem.getInstance();
+  private final TurretSubsystem turretSubsystem = TurretSubsystem.getInstance();
 
   public static SuperStructure getInstance() {
     if (instance == null)
@@ -50,13 +57,21 @@ public class SuperStructure extends Subsystem {
     SmartDashboard.putNumber("ActiveState", currentState.stateNum);
   }
 
-  private int activeArea = 0;
+  public state getState() {
+    return currentState;
+  }
+
   private Double norm = 0.0;
   public Translation2d[] teamTargets;
   public Translation2d[] teamBorders;
 
   public SuperStructure() {
     setTeamValues();
+  }
+
+  @Override
+  public void writePeriodicOutputs(){
+    SmartDashboard.putNumber("State", currentState.stateNum);
   }
 
   @Override
@@ -73,56 +88,51 @@ public class SuperStructure extends Subsystem {
 
   private void idleIMethods() {
     changeSubsystemStates(
-      HoodSubsystem.state.idle,
-      IntakeSubsystem.state.close,
-      MidSubsystem.state.idle,
-      ShooterSubsystem.state.idle,
-      TurretSubsystem.state.idle
-      );
+        HoodSubsystem.state.idle,
+        IntakeSubsystem.state.close,
+        MidSubsystem.state.idle,
+        ShooterSubsystem.state.idle,
+        TurretSubsystem.state.idle);
   }
 
   private void intakingIMethods() {
     changeSubsystemStates(
-      HoodSubsystem.state.idle,
-      IntakeSubsystem.state.intaking,
-      MidSubsystem.state.idle,
-      ShooterSubsystem.state.idle,
-      TurretSubsystem.state.idle
-      );
+        HoodSubsystem.state.idle,
+        IntakeSubsystem.state.intaking,
+        MidSubsystem.state.idle,
+        ShooterSubsystem.state.idle,
+        TurretSubsystem.state.idle);
   }
 
   private void shootingIMethods() {
     changeSubsystemStates(
-      HoodSubsystem.state.shooting,
-      IntakeSubsystem.state.shooting,
-      MidSubsystem.state.shooting,
-      ShooterSubsystem.state.shooting,
-      TurretSubsystem.state.shooting
-      );
+        HoodSubsystem.state.shooting,
+        IntakeSubsystem.state.shooting,
+        MidSubsystem.state.shooting,
+        ShooterSubsystem.state.shooting,
+        TurretSubsystem.state.shooting);
   }
 
   private void shootingOnTheMoveIMethods() {
     changeSubsystemStates(
-      HoodSubsystem.state.shooting,
-      IntakeSubsystem.state.intaking,
-      MidSubsystem.state.shooting,
-      ShooterSubsystem.state.shooting,
-      TurretSubsystem.state.shooting
-      );
+        HoodSubsystem.state.shooting,
+        IntakeSubsystem.state.intaking,
+        MidSubsystem.state.shooting,
+        ShooterSubsystem.state.shooting,
+        TurretSubsystem.state.shooting);
   }
 
   private void changeSubsystemStates(
-    HoodSubsystem.state hoodState,
-    IntakeSubsystem.state intakeState,
-    MidSubsystem.state midState,
-    ShooterSubsystem.state shooterState,
-    TurretSubsystem.state turretState
-    ) {
-    IntakeSubsystem.getInstance().changeState(intakeState);
-  }
-
-  public void setArea(Integer activeArea) {
-    this.activeArea = activeArea;
+      HoodSubsystem.state hoodState,
+      IntakeSubsystem.state intakeState,
+      MidSubsystem.state midState,
+      ShooterSubsystem.state shooterState,
+      TurretSubsystem.state turretState) {
+    hoodSubsystem.changeState(hoodState);
+    intakeSubsystem.changeState(intakeState);
+    midSubsystem.changeState(midState);
+    shooterSubsystem.changeState(shooterState);
+    turretSubsystem.changeState(turretState);
   }
 
   public void setNorm(Double norm) {
@@ -130,7 +140,7 @@ public class SuperStructure extends Subsystem {
   }
 
   public int getArea() {
-    return activeArea;
+    return CommandSwerveDrivetrain.getSwerve().calculateArea();
   }
 
   public Double getNorm() {

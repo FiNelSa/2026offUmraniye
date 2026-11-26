@@ -33,5 +33,4 @@ public class ShooterConfig {
         config.MotorOutput.Inverted = InvertedValue.Clockwise_Positive;
         return config;
     }
-
 }

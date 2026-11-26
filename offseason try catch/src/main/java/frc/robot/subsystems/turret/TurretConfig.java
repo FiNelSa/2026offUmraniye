@@ -28,6 +28,13 @@ public class TurretConfig {
     config.Feedback.SensorToMechanismRatio = TurretConstants.GEAR_RATIO;
 
     config.MotorOutput.NeutralMode = NeutralModeValue.Coast;
+
+    config.HardwareLimitSwitch.ForwardLimitAutosetPositionEnable = TurretConstants.FORWARD_LIMIT_ENABLED;
+    config.HardwareLimitSwitch.ForwardLimitAutosetPositionValue = TurretConstants.FORWARD_LIMIT;
+    
+    config.HardwareLimitSwitch.ReverseLimitAutosetPositionEnable = TurretConstants.REVERSE_LIMIT_ENABLED;
+    config.HardwareLimitSwitch.ReverseLimitAutosetPositionValue = TurretConstants.REVERSE_LIMIT;
+
     return config;
 
   }

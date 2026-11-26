@@ -51,10 +51,12 @@ public class ShooterSubsystem extends Subsystem {
 
     private final MotionMagicVelocityVoltage velocityOut;
 
+    private Double desiredRPM = 0.0;
+
     public ShooterSubsystem() {
-        shooter1Motor = new TalonFX(0);
-        shooter2Motor = new TalonFX(0);
-        shooter3Motor = new TalonFX(0);
+        shooter1Motor = new TalonFX(ShooterConstants.MOTOR_ID1, "Canivore");
+        shooter2Motor = new TalonFX(ShooterConstants.MOTOR_ID2, "Canivore");
+        shooter3Motor = new TalonFX(ShooterConstants.MOTOR_ID3, "Canivore");
 
         shooter1Motor.getConfigurator().apply(ShooterConfig.config());
         shooter2Motor.getConfigurator().apply(ShooterConfig.config());
@@ -66,6 +68,12 @@ public class ShooterSubsystem extends Subsystem {
         velocityOut = new MotionMagicVelocityVoltage(0.0).withEnableFOC(true);
 
         zeroSensors();
+    }
+
+    @Override
+    public void writePeriodicOutputs() {
+        SmartDashboard.putNumber("shooter/rpm", getSpeed() * 60.0);
+        SmartDashboard.putNumber("shooter/des rpm", desiredRPM * 60.0);
     }
 
     public Runnable[][] methods = {
@@ -82,15 +90,22 @@ public class ShooterSubsystem extends Subsystem {
     };
 
     private void shoot() {
-        shooter1Motor.setControl(
-                velocityOut.withVelocity(
-                        ShooterConstants.RPMMaps[SuperStructure.getInstance().getArea()]
-                                .get(SuperStructure.getInstance().getNorm()) / 60.0));
+        desiredRPM = ShooterConstants.RPMMaps[SuperStructure.getInstance().getArea()]
+                .get(SuperStructure.getInstance().getNorm()) / 60.0;
+        revUp(desiredRPM);
         SmartDashboard.putNumber("shooter/rpm", getSpeed() * 60.0);
+    }
+
+    private void revUp(Double rpm) {
+        shooter1Motor.setControl(velocityOut.withVelocity(rpm / 60.0));
     }
 
     public Double getSpeed() {
         return shooter1Motor.getVelocity().refresh().getValueAsDouble();
+    }
+
+    public Double getDesRpm(){
+        return desiredRPM;
     }
 
     @Override
@@ -99,7 +114,7 @@ public class ShooterSubsystem extends Subsystem {
     }
 
     @Override
-    public void zeroSensors(){
+    public void zeroSensors() {
         shooter1Motor.setPosition(0.0);
     }
 }

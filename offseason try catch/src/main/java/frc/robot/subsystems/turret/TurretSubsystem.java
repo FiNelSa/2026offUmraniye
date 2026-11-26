@@ -13,9 +13,11 @@ import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.math.geometry.Transform2d;
 import edu.wpi.first.math.geometry.Translation2d;
+import edu.wpi.first.math.kinematics.ChassisSpeeds;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import frc.robot.lib.Subsystem;
 import frc.robot.subsystems.SuperStructure;
+import frc.robot.subsystems.drive.CommandSwerveDrivetrain;
 
 /** Add your docs here. */
 public class TurretSubsystem extends Subsystem {
@@ -56,7 +58,7 @@ public class TurretSubsystem extends Subsystem {
     private int area = 0;
 
     public TurretSubsystem() {
-        turretMotor = new TalonFX(0);
+        turretMotor = new TalonFX(TurretConstants.MOTOR_ID, "Canivore");
         turretMotor.getConfigurator().apply(TurretConfig.config());
 
         motionOut = new MotionMagicVoltage(0.0).withEnableFOC(true);
@@ -64,9 +66,15 @@ public class TurretSubsystem extends Subsystem {
         zeroSensors();
     }
 
+    @Override
+    public void writePeriodicOutputs(){
+        SmartDashboard.putNumber("turret/position", turretMotor.getPosition().refresh().getValueAsDouble());
+        SmartDashboard.putNumber("turret/norm", calculateTarget().getNorm());
+    }
+
     public Runnable[][] methods = {
             { // Idle
-                    () -> stop(),
+                    () -> emptyMethod(),
                     () -> emptyMethod(),
                     () -> stop()
             },
@@ -84,10 +92,12 @@ public class TurretSubsystem extends Subsystem {
     private Translation2d calculateTarget() {
         Translation2d target = SuperStructure.getInstance().teamTargets[SuperStructure.getInstance().getArea()];
         Translation2d relativeTarget = target.minus(getTurretPose().getTranslation());
+
+        ChassisSpeeds speeds = CommandSwerveDrivetrain.getSwerve().getSpeeds();
+
         relativeTarget.minus(
-                new Translation2d(/* TODO */).times(TurretConstants.TimeMaps[area].get(relativeTarget.getNorm())));// !TO DOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO
+                new Translation2d(speeds.vxMetersPerSecond, speeds.vyMetersPerSecond).times(TurretConstants.TimeMaps[area].get(relativeTarget.getNorm())));
         SuperStructure.getInstance().setNorm(relativeTarget.getNorm());
-        SmartDashboard.putNumber("turret/norm", relativeTarget.getNorm());
         return relativeTarget;
     }
 
@@ -107,8 +117,7 @@ public class TurretSubsystem extends Subsystem {
     }
 
     public Pose2d getTurretPose() {
-        Pose2d robotPose = new Pose2d(0, 0, Rotation2d.kZero);//! TO DOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO
-        Pose2d turretPose = robotPose.transformBy(new Transform2d(TurretConstants.TURRET_OFFSET, getTurretRotation()));
+        Pose2d turretPose = CommandSwerveDrivetrain.getSwerve().getPose().transformBy(new Transform2d(TurretConstants.TURRET_OFFSET, getTurretRotation()));
 
         return turretPose;
     }

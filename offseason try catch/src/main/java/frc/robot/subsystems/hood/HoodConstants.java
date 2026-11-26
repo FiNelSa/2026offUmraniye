@@ -3,7 +3,7 @@ package frc.robot.subsystems.hood;
 import edu.wpi.first.math.interpolation.InterpolatingDoubleTreeMap;
 
 public class HoodConstants {
-    public static final int MOTOR_ID = 40;
+    public static final int MOTOR_ID = 0;
     public static final Double TOLERANCE = 5.0;
     public static final Double STATOR_CURRENT_LIMIT = 20.0;
 
@@ -20,19 +20,27 @@ public class HoodConstants {
     public static final Double kD = 0.1;
     public static final Double GEAR_RATIO = 16.40625;
 
-    public static InterpolatingDoubleTreeMap[] HoodMaps = { HubHoodMap(), FeederHoodMap(), FeederHoodMap() };
+    public static final Double FORWARD_LIMIT = 0.75;
+    public static final Double REVERSE_LIMIT = -0.02;
+
+    public static final Boolean FORWARD_LIMIT_ENABLED = true;
+    public static final Boolean REVERSE_LIMIT_ENABLED = true;
+
+    //0.75 --- 0.0
+
+    public static InterpolatingDoubleTreeMap[] HoodMaps = { HubHoodMap(), FeedHoodMap(), FeedHoodMap() };
 
     public static InterpolatingDoubleTreeMap HubHoodMap() {
         InterpolatingDoubleTreeMap treeMap = new InterpolatingDoubleTreeMap();
-        treeMap.put(1.3, 0.5);
-        treeMap.put(3.75, 3.0);
+        treeMap.put(1.3, 0.0);
+        treeMap.put(3.75, 0.0);
         return treeMap;
     }
 
-    public static InterpolatingDoubleTreeMap FeederHoodMap() {
+    public static InterpolatingDoubleTreeMap FeedHoodMap() {
         InterpolatingDoubleTreeMap treeMap = new InterpolatingDoubleTreeMap();
-        treeMap.put(1.3, 4.0);
-        treeMap.put(3.75, 4.0);
+        treeMap.put(1.3, 0.0);
+        treeMap.put(3.75, 0.0);
 
         return treeMap;
     }

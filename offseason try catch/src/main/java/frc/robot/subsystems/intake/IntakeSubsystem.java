@@ -4,6 +4,7 @@
 
 package frc.robot.subsystems.intake;
 
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import frc.robot.lib.Subsystem;
 import frc.robot.subsystems.intake.driver.Driver;
 import frc.robot.subsystems.intake.driver.DriverConstants;
@@ -67,6 +68,11 @@ public class IntakeSubsystem extends Subsystem {
     driver = Driver.getInstance();
     roller = Roller.getInstance();
     zeroSensors();
+  }
+
+  @Override
+  public void writePeriodicOutputs(){
+    SmartDashboard.putNumber("intake/driver/position", driver.position());
   }
 
   private void closeI(){

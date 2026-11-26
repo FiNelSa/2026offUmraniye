@@ -8,22 +8,24 @@ import edu.wpi.first.math.interpolation.InterpolatingDoubleTreeMap;
 
 /** Add your docs here. */
 public class ShooterConstants {
-    public static final int MOTOR_ID = 37;
+    public static final int MOTOR_ID1 = 53;
+    public static final int MOTOR_ID2 = 62;
+    public static final int MOTOR_ID3 = 25;
 
     public static final Double TOLERANCE = 50.0;
     public static final Double STATOR_CURRENT_LIMIT = 80.0;
 
-    public static final Double CRUISE_VELOCITY = Double.POSITIVE_INFINITY;
-    public static final Double ACCELERATION = Double.POSITIVE_INFINITY;
+    public static final Double CRUISE_VELOCITY = 0.0;
+    public static final Double ACCELERATION = 400.0;
     public static final Double JERK = 0.0;
 
     public static final Double kS = 0.25;
     public static final Double kV = 0.119;
     public static final Double kA = 0.01;
 
-    public static final Double kP = 0.01;
-    public static final Double kI = 0.01;
-    public static final Double kD = 0.01;
+    public static final Double kP = 100000.0;
+    public static final Double kI = 0.0;
+    public static final Double kD = 0.0;
 
     public static final Double GEAR_RATIO = 2.0;
 

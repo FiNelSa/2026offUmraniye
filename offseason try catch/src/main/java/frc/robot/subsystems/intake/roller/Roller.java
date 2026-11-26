@@ -28,8 +28,8 @@ public class Roller {
     private final VoltageOut voltageOut;
 
     public Roller() {
-        leftMotor = new TalonFX(0);
-        rightMotor = new TalonFX(0);
+        leftMotor = new TalonFX(RollerConstants.L_MOTOR_ID, "Canivore");
+        rightMotor = new TalonFX(RollerConstants.R_MOTOR_ID, "Canivore");
 
         leftMotor.getConfigurator().apply(RollerConfig.config());
         rightMotor.getConfigurator().apply(RollerConfig.config());
@@ -49,6 +49,10 @@ public class Roller {
 
     private Double current() {
         return leftMotor.getStatorCurrent().refresh().getValueAsDouble();
+    }
+
+    public Double getPosition(){
+        return leftMotor.getPosition().refresh().getValueAsDouble();
     }
 
     public void stop(){

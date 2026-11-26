@@ -7,6 +7,7 @@ package frc.robot.subsystems.hood;
 import com.ctre.phoenix6.controls.MotionMagicVoltage;
 import com.ctre.phoenix6.hardware.TalonFX;
 
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import frc.robot.lib.Subsystem;
 import frc.robot.subsystems.SuperStructure;
 
@@ -46,11 +47,16 @@ public class HoodSubsystem extends Subsystem {
     private final MotionMagicVoltage motionOut;
 
     public HoodSubsystem(){
-        hoodMotor = new TalonFX(0);
+        hoodMotor = new TalonFX(HoodConstants.MOTOR_ID, "Canivore");
         hoodMotor.getConfigurator().apply(HoodConfig.Config());
         
         motionOut = new MotionMagicVoltage(0.0).withEnableFOC(true);
         zeroSensors();
+    }
+
+    @Override
+    public void writePeriodicOutputs(){
+        SmartDashboard.putNumber("hood/position", hoodMotor.getPosition().refresh().getValueAsDouble());
     }
 
     public Runnable[][] methods = {

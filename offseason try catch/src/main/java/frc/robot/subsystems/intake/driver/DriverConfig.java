@@ -13,8 +13,12 @@ import com.ctre.phoenix6.signals.InvertedValue;
 public class DriverConfig {
     public static TalonFXConfiguration config() {
         TalonFXConfiguration config = new TalonFXConfiguration();
+
+        config.MotionMagic.MotionMagicCruiseVelocity = DriverConstants.CRUISE_VELOCITY;
+        config.MotionMagic.MotionMagicAcceleration = DriverConstants.ACCERELATION;
+        config.MotionMagic.MotionMagicJerk= DriverConstants.JERK;
+
         config.CurrentLimits.StatorCurrentLimit = STATOR_CURRENT_LIMIT;
-        config.OpenLoopRamps.VoltageOpenLoopRampPeriod = 0.3;
         config.Slot0.kS = kS;
         config.Slot0.kV = kV;
         config.Slot0.kA = kA;
@@ -26,6 +30,12 @@ public class DriverConfig {
         config.Feedback.SensorToMechanismRatio =GEAR_RATIO;
         
         config.MotorOutput.Inverted=InvertedValue.Clockwise_Positive;
+
+        config.HardwareLimitSwitch.ForwardLimitAutosetPositionEnable = DriverConstants.FORWARD_LIMIT_ENABLED;
+        config.HardwareLimitSwitch.ForwardLimitAutosetPositionValue = DriverConstants.FORWARD_LIMIT;
+        
+        config.HardwareLimitSwitch.ReverseLimitAutosetPositionEnable = DriverConstants.FORWARD_LIMIT_ENABLED;
+        config.HardwareLimitSwitch.ReverseLimitAutosetPositionValue = DriverConstants.FORWARD_LIMIT;
         return config;
     }
 }

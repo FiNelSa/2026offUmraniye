@@ -5,8 +5,8 @@
 package frc.robot.subsystems.intake.roller;
 
 public class RollerConstants {
-    public static final int L_MOTOR_ID = 35;
-    public static final int R_MOTOR_ID = 36;
+    public static final int L_MOTOR_ID = 56;
+    public static final int R_MOTOR_ID = 57;
 
     public static final Double ACTIVE_STATOR_LIMIT = 40.0;
 

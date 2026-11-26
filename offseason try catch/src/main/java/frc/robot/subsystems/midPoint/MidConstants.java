@@ -7,9 +7,9 @@ package frc.robot.subsystems.midPoint;
 
 /** Add your docs here. */
 public class MidConstants {
-    public static final int FEEDER_L_ID = 0;
-    public static final int FEEDER_R_ID = 0;
-    public static final int INDEXER_ID = 0;
+    public static final int FEEDER_L_ID = 51;
+    public static final int FEEDER_R_ID = 58;
+    public static final int INDEXER_ID = 52;
 
     public static class FeederConstants {
         public static final Double VOLTAGE_OUT = 7.0;

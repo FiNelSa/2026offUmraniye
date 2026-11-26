@@ -25,5 +25,12 @@ public class HoodConfig {
 
         config.Feedback.SensorToMechanismRatio = HoodConstants.GEAR_RATIO;
 
-        config.MotorOutput.NeutralMode = NeutralModeValue.Brake;
+        config.MotorOutput.NeutralMode = NeutralModeValue.Coast;
+
+        config.HardwareLimitSwitch.ForwardLimitAutosetPositionEnable = HoodConstants.FORWARD_LIMIT_ENABLED;
+        config.HardwareLimitSwitch.ForwardLimitAutosetPositionValue = HoodConstants.FORWARD_LIMIT;
+        
+        config.HardwareLimitSwitch.ReverseLimitAutosetPositionEnable = HoodConstants.REVERSE_LIMIT_ENABLED;
+        config.HardwareLimitSwitch.ReverseLimitAutosetPositionValue = HoodConstants.REVERSE_LIMIT;
+
         return config;}}

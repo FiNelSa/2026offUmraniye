@@ -10,6 +10,7 @@ import com.ctre.phoenix6.controls.VoltageOut;
 import com.ctre.phoenix6.hardware.TalonFX;
 import com.ctre.phoenix6.signals.MotorAlignmentValue;
 
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import frc.robot.lib.Subsystem;
 import frc.robot.subsystems.shooter.ShooterSubsystem;
 
@@ -53,9 +54,9 @@ public class MidSubsystem extends Subsystem {
     private final MotionMagicVelocityVoltage velocityOut;
 
     public MidSubsystem() {
-        indexerMotor = new TalonFX(0);
-        feederLMotor = new TalonFX(0);
-        feederRMotor = new TalonFX(0);
+        indexerMotor = new TalonFX(MidConstants.INDEXER_ID);
+        feederLMotor = new TalonFX(MidConstants.FEEDER_L_ID, "Canivore");
+        feederRMotor = new TalonFX(MidConstants.FEEDER_R_ID, "Canivore");
 
         indexerMotor.getConfigurator().apply(MidConfig.indexerConfig());
         feederLMotor.getConfigurator().apply(MidConfig.feederConfig());
@@ -67,6 +68,12 @@ public class MidSubsystem extends Subsystem {
         velocityOut = new MotionMagicVelocityVoltage(0.0).withEnableFOC(true);
         
         zeroSensors();
+    }
+
+    @Override
+    public void writePeriodicOutputs(){
+        SmartDashboard.putNumber("feeder/current", feederLMotor.getStatorCurrent().refresh().getValueAsDouble());
+        SmartDashboard.putNumber("indexer/current", indexerMotor.getStatorCurrent().refresh().getValueAsDouble());
     }
 
     public Runnable[][] methods = {
@@ -84,7 +91,7 @@ public class MidSubsystem extends Subsystem {
 
     private void feed(){ // TODO 
         indexerMotor.setControl(voltageOut.withOutput(3.0));
-        feederLMotor.setControl(velocityOut.withVelocity(ShooterSubsystem.getInstance().getSpeed()/1.5));
+        feederLMotor.setControl(velocityOut.withVelocity(ShooterSubsystem.getInstance().getDesRpm()/1.5));
     }
 
     @Override
