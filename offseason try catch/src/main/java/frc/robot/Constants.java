@@ -26,7 +26,6 @@ public final class Constants {
     public static final Translation2d[] BLUE_TARGETS = { BLUE_HUB, BLUE_FEEDING_1, BLUE_FEEDING_2 };
   }
 
-  
   public static InterpolatingDoubleTreeMap[] HoodMaps = { HubHoodMap(), FeederHoodMap(), FeederHoodMap() };
   public static InterpolatingDoubleTreeMap[] RPMMaps = { HubRPMMap(), FeederRPMMap(), FeederRPMMap() };
   public static InterpolatingDoubleTreeMap[] TimeMaps = { HubTimeMap(), FeederTimeMap(), FeederTimeMap() };
