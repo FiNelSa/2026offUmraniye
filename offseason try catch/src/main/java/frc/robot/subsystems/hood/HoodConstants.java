@@ -32,15 +32,15 @@ public class HoodConstants {
 
     public static InterpolatingDoubleTreeMap HubHoodMap() {
         InterpolatingDoubleTreeMap treeMap = new InterpolatingDoubleTreeMap();
-        treeMap.put(1.3, 0.0);
-        treeMap.put(3.75, 0.0);
+        treeMap.put(1.3, 0.3);
+        treeMap.put(3.75, 0.3);
         return treeMap;
     }
 
     public static InterpolatingDoubleTreeMap FeedHoodMap() {
         InterpolatingDoubleTreeMap treeMap = new InterpolatingDoubleTreeMap();
-        treeMap.put(1.3, 0.0);
-        treeMap.put(3.75, 0.0);
+        treeMap.put(1.3, 0.3);
+        treeMap.put(3.75, 0.3);
 
         return treeMap;
     }

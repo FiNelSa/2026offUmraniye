@@ -6,6 +6,7 @@ package frc.robot.subsystems.shooter;
 
 import com.ctre.phoenix6.controls.Follower;
 import com.ctre.phoenix6.controls.MotionMagicVelocityVoltage;
+import com.ctre.phoenix6.controls.VelocityVoltage;
 import com.ctre.phoenix6.hardware.TalonFX;
 import com.ctre.phoenix6.signals.MotorAlignmentValue;
 
@@ -50,6 +51,7 @@ public class ShooterSubsystem extends Subsystem {
     private final TalonFX shooter3Motor;
 
     private final MotionMagicVelocityVoltage velocityOut;
+    private final VelocityVoltage velocity;
 
     private Double desiredRPM = 0.0;
 
@@ -62,10 +64,8 @@ public class ShooterSubsystem extends Subsystem {
         shooter2Motor.getConfigurator().apply(ShooterConfig.config());
         shooter3Motor.getConfigurator().apply(ShooterConfig.config());
 
-        shooter2Motor.setControl(new Follower(shooter1Motor.getDeviceID(), MotorAlignmentValue.Aligned));
-        shooter3Motor.setControl(new Follower(shooter1Motor.getDeviceID(), MotorAlignmentValue.Opposed));
-
         velocityOut = new MotionMagicVelocityVoltage(0.0).withEnableFOC(true);
+        velocity = new VelocityVoltage(0.0);
 
         zeroSensors();
     }
@@ -87,21 +87,24 @@ public class ShooterSubsystem extends Subsystem {
                     () -> shoot(),
                     () -> stop()
             }
+
     };
 
     private void shoot() {
         desiredRPM = ShooterConstants.RPMMaps[SuperStructure.getInstance().getArea()]
                 .get(SuperStructure.getInstance().getNorm()) / 60.0;
         revUp(desiredRPM);
-        SmartDashboard.putNumber("shooter/rpm", getSpeed() * 60.0);
+        //SmartDashboard.putNumber("shooter/rpm", getSpeed() * 60.0);
     }
 
     private void revUp(Double rpm) {
-        shooter1Motor.setControl(velocityOut.withVelocity(rpm / 60.0));
+        shooter1Motor.setControl(velocity.withVelocity(rpm));
+        shooter2Motor.setControl(velocity.withVelocity(rpm));
+        shooter3Motor.setControl(velocity.withVelocity(-rpm));
     }
 
     public Double getSpeed() {
-        return shooter1Motor.getVelocity().refresh().getValueAsDouble();
+        return shooter3Motor.getVelocity().refresh().getValueAsDouble();
     }
 
     public Double getDesRpm(){
@@ -111,6 +114,8 @@ public class ShooterSubsystem extends Subsystem {
     @Override
     public void stop() {
         shooter1Motor.stopMotor();
+        shooter2Motor.stopMotor();
+        shooter3Motor.stopMotor();
     }
 
     @Override

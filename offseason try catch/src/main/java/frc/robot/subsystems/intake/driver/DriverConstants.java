@@ -8,7 +8,7 @@ public class DriverConstants {
     public static final int MOTORL_ID = 54;
     public static final int MOTORR_ID  =55;
 
-    public static final Double[] SETPOINTS = { 0.0, 1.0, 2.0, 2.5, 3.5 };
+    public static final Double[] SETPOINTS = { 0.0, 0.5, 1.5, 2.5, 3.5 };
     public static final int CLOSE_INDEX = 0;
     public static final int LOWEST_SHAKE_POINT_INDEX = 1;
     public static final int HALF_OPEN_INDEX = 2;

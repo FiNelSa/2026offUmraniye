@@ -21,7 +21,7 @@ public abstract class Subsystem extends SubsystemBase{
     @Override
     public void periodic(){
         readPeriodicInputs();
-        //!activeStatePeriodic.run();
+        activeStatePeriodic.run();
         writePeriodicOutputs();
     }
 }

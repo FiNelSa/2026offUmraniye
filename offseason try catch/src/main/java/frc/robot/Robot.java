@@ -77,7 +77,7 @@ public class Robot extends TimedRobot {
     double scale = 1.0;
     if (currentState == state.shootOnTheMove)
       scale = Math.min(scale, SHOOTING_SPEED_SCALE);
-    if (driver.leftBumper().getAsBoolean())
+    if (driver.rightTrigger().getAsBoolean())
       scale = Math.min(scale, SLOW_MODE_SCALE);
 
     double speed = MaxSpeed * scale;

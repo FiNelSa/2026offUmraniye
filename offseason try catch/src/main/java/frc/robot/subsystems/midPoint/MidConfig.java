@@ -13,7 +13,7 @@ public class MidConfig {
         TalonFXConfiguration config = new TalonFXConfiguration();
         config.CurrentLimits.StatorCurrentLimit = MidConstants.IndexerConstants.ACTIVE_STATOR_CURRENT_LIMIT;
         config.OpenLoopRamps.VoltageOpenLoopRampPeriod = 0.3;
-        config.MotorOutput.Inverted = InvertedValue.Clockwise_Positive;
+        config.MotorOutput.Inverted = InvertedValue.CounterClockwise_Positive;
 
         config.MotionMagic.MotionMagicCruiseVelocity = MidConstants.FeederConstants.CRUISE_VELOCITY;
         config.MotionMagic.MotionMagicAcceleration = MidConstants.FeederConstants.ACCELERATION;

@@ -109,7 +109,7 @@ public class TurretSubsystem extends Subsystem {
     }
 
     private void setTurret(Double position) {
-        turretMotor.setControl(motionOut.withPosition(position));
+        //!turretMotor.setControl(motionOut.withPosition(position));
     }
 
     public Rotation2d getTurretRotation() {

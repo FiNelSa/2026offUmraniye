@@ -85,11 +85,11 @@ public class Driver {
     }
 
     public void drive() {
-        leftMotor.setControl(motionOut.withPosition(SETPOINTS[index]));
+        //!leftMotor.setControl(motionOut.withPosition(SETPOINTS[index]));
     }
 
     public void drive(Double position) {
-        leftMotor.setControl(motionOut.withPosition(position));
+        //!leftMotor.setControl(motionOut.withPosition(position));
         SmartDashboard.putNumber("intake/driver/Current", current());
     }
 
@@ -99,6 +99,10 @@ public class Driver {
 
     public Double position() {
         return leftMotor.getPosition().refresh().getValueAsDouble();
+    }
+
+    public Boolean isReady(){
+        return SETPOINTS[ROLLING_START_INDEX]<position();
     }
 
     public void stop(){

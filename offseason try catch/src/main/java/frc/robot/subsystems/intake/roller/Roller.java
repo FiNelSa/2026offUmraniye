@@ -40,7 +40,7 @@ public class Roller {
 
     public void roll() {
         if (current() < ACTIVE_STATOR_LIMIT) {
-            leftMotor.setControl(voltageOut.withOutput(7.0));
+            leftMotor.setControl(voltageOut.withOutput(9.0));
         } else {
             leftMotor.setControl(voltageOut.withOutput(-3.0));
         }

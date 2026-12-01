@@ -51,7 +51,6 @@ public class MidSubsystem extends Subsystem {
     private final TalonFX feederRMotor;
 
     private final VoltageOut voltageOut;
-    private final MotionMagicVelocityVoltage velocityOut;
 
     public MidSubsystem() {
         indexerMotor = new TalonFX(MidConstants.INDEXER_ID);
@@ -65,7 +64,6 @@ public class MidSubsystem extends Subsystem {
         feederRMotor.setControl(new Follower(feederLMotor.getDeviceID(), MotorAlignmentValue.Opposed));
         
         voltageOut = new VoltageOut(0.0).withEnableFOC(true);
-        velocityOut = new MotionMagicVelocityVoltage(0.0).withEnableFOC(true);
         
         zeroSensors();
     }
@@ -79,7 +77,7 @@ public class MidSubsystem extends Subsystem {
     public Runnable[][] methods = {
             { // Idle
                     () -> stop(),
-                    () -> emptyMethod(),
+                    () -> neutralFeed(),
                     () -> stop()
             },
             { // Shooting
@@ -89,9 +87,13 @@ public class MidSubsystem extends Subsystem {
             }
     };
 
+    private void neutralFeed(){
+        feederLMotor.setControl(voltageOut.withOutput(3.0));
+    }
+
     private void feed(){ // TODO 
-        indexerMotor.setControl(voltageOut.withOutput(3.0));
-        feederLMotor.setControl(velocityOut.withVelocity(ShooterSubsystem.getInstance().getDesRpm()/1.5));
+        indexerMotor.setControl(voltageOut.withOutput(10.0));
+        feederLMotor.setControl(voltageOut.withOutput(7.0));
     }
 
     @Override

@@ -15,7 +15,7 @@ public class ShooterConstants {
     public static final Double TOLERANCE = 50.0;
     public static final Double STATOR_CURRENT_LIMIT = 80.0;
 
-    public static final Double CRUISE_VELOCITY = 0.0;
+    public static final Double CRUISE_VELOCITY = 10000.0;
     public static final Double ACCELERATION = 400.0;
     public static final Double JERK = 0.0;
 
@@ -23,7 +23,7 @@ public class ShooterConstants {
     public static final Double kV = 0.119;
     public static final Double kA = 0.01;
 
-    public static final Double kP = 100000.0;
+    public static final Double kP = 4.0;
     public static final Double kI = 0.0;
     public static final Double kD = 0.0;
 
@@ -45,7 +45,7 @@ public class ShooterConstants {
         InterpolatingDoubleTreeMap treeMap = new InterpolatingDoubleTreeMap();
         treeMap.put(3.75, 2750.0);
         treeMap.put(8.0, 4000.0);
-        treeMap.put(16.0, 6000.0);
+        treeMap.put(16.0, 4000.0);
 
         return treeMap;
     }

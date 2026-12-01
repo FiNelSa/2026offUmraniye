@@ -73,6 +73,7 @@ public class IntakeSubsystem extends Subsystem {
   @Override
   public void writePeriodicOutputs(){
     SmartDashboard.putNumber("intake/driver/position", driver.position());
+    if(driver.isReady()) rollIntake();
   }
 
   private void closeI(){
@@ -83,12 +84,10 @@ public class IntakeSubsystem extends Subsystem {
 
   private void intakeI(){
     setTarget(DriverConstants.OPEN_INDEX);
-    rollIntake();
     driveIntake();
   }
 
   private void intakeP(){
-    rollIntake();
     driveIntake();
   }
 
