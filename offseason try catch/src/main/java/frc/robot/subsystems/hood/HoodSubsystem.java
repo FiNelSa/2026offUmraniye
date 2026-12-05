@@ -85,6 +85,10 @@ public class HoodSubsystem extends Subsystem {
         hoodMotor.setControl(motionOut.withPosition(setpoint));
     }
 
+    private Double getPosition(){
+        return hoodMotor.getPosition().refresh().getValueAsDouble();
+    }
+
     @Override
     public void stop(){
         hoodMotor.stopMotor();
@@ -93,5 +97,10 @@ public class HoodSubsystem extends Subsystem {
     @Override
     public void zeroSensors(){
         hoodMotor.setPosition(0.0);
+    }
+
+    @Override
+    public Boolean isReady(){
+        return Math.abs(getPosition()-calculatePosition())<0.5;
     }
 }

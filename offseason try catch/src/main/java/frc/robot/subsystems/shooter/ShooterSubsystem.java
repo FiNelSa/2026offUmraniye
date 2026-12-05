@@ -4,11 +4,9 @@
 
 package frc.robot.subsystems.shooter;
 
-import com.ctre.phoenix6.controls.Follower;
 import com.ctre.phoenix6.controls.MotionMagicVelocityVoltage;
 import com.ctre.phoenix6.controls.VelocityVoltage;
 import com.ctre.phoenix6.hardware.TalonFX;
-import com.ctre.phoenix6.signals.MotorAlignmentValue;
 
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import frc.robot.lib.Subsystem;
@@ -72,7 +70,7 @@ public class ShooterSubsystem extends Subsystem {
 
     @Override
     public void writePeriodicOutputs() {
-        SmartDashboard.putNumber("shooter/rpm", getSpeed() * 60.0);
+        SmartDashboard.putNumber("shooter/rpm", getRPM() * 60.0);
         SmartDashboard.putNumber("shooter/des rpm", desiredRPM * 60.0);
     }
 
@@ -103,7 +101,7 @@ public class ShooterSubsystem extends Subsystem {
         shooter3Motor.setControl(velocity.withVelocity(-rpm));
     }
 
-    public Double getSpeed() {
+    public Double getRPM() {
         return shooter3Motor.getVelocity().refresh().getValueAsDouble();
     }
 
@@ -121,5 +119,10 @@ public class ShooterSubsystem extends Subsystem {
     @Override
     public void zeroSensors() {
         shooter1Motor.setPosition(0.0);
+    }
+
+    @Override 
+    public Boolean isReady(){
+        return Math.abs(getRPM()-getDesRpm())<20.0;
     }
 }

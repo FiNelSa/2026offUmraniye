@@ -9,7 +9,6 @@ public class RollerConfig {
     public static TalonFXConfiguration config() {
         TalonFXConfiguration config = new TalonFXConfiguration();
         config.CurrentLimits.StatorCurrentLimit = STATOR_CURRENT_LIMIT;
-        config.OpenLoopRamps.VoltageOpenLoopRampPeriod = 0.3;
         config.MotorOutput.Inverted = InvertedValue.CounterClockwise_Positive;
         config.Slot0.kS = kS;
         config.Slot0.kV = kV;

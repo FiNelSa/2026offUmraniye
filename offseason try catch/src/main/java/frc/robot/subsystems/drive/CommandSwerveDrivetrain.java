@@ -13,6 +13,7 @@ import com.pathplanner.lib.config.RobotConfig;
 import com.pathplanner.lib.controllers.PPHolonomicDriveController;
 
 import edu.wpi.first.math.Matrix;
+import edu.wpi.first.math.VecBuilder;
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.math.kinematics.ChassisSpeeds;
@@ -24,6 +25,8 @@ import edu.wpi.first.wpilibj.Notifier;
 import edu.wpi.first.wpilibj.RobotController;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Subsystem;
+import frc.robot.Constants.LimelightConstants;
+import frc.robot.subsystems.LimelightHelpers;
 import frc.robot.subsystems.SuperStructure;
 import frc.robot.subsystems.drive.generated.TunerConstants.TunerSwerveDrivetrain;
 
@@ -119,17 +122,6 @@ public class CommandSwerveDrivetrain extends TunerSwerveDrivetrain implements Su
 
     @Override
     public void periodic() {
-        /*
-         * Periodically try to apply the operator perspective.
-         * If we haven't applied the operator perspective before, then we should apply
-         * it regardless of DS state.
-         * This allows us to correct the perspective in case the robot code restarts
-         * mid-match.
-         * Otherwise, only check and apply the operator perspective if the DS is
-         * disabled.
-         * This ensures driving behavior doesn't change until an explicit disable event
-         * occurs during testing.
-         */
         if (!m_hasAppliedOperatorPerspective || DriverStation.isDisabled()) {
             DriverStation.getAlliance().ifPresent(allianceColor -> {
                 setOperatorPerspectiveForward(
@@ -139,6 +131,52 @@ public class CommandSwerveDrivetrain extends TunerSwerveDrivetrain implements Su
                 m_hasAppliedOperatorPerspective = true;
             });
         }
+        
+        updateLimelightOrientation();
+        
+        updateVisionForCamera(LimelightConstants.LIMELIGHT_1_NAME);
+        updateVisionForCamera(LimelightConstants.LIMELIGHT_2_NAME);
+    }
+    
+    private void updateLimelightOrientation() {
+        double robotYaw = this.getState().Pose.getRotation().getDegrees();
+        double robotAngularVelocity = this.getPigeon2().getAngularVelocityZWorld().getValueAsDouble();
+
+        LimelightHelpers.SetRobotOrientation(
+            LimelightConstants.LIMELIGHT_1_NAME, 
+            robotYaw, 
+            robotAngularVelocity, 
+            0, 0, 0, 0
+        );
+
+        LimelightHelpers.SetRobotOrientation(
+            LimelightConstants.LIMELIGHT_2_NAME, 
+            robotYaw, 
+            robotAngularVelocity, 
+            this.getPigeon2().getPitch(true).getValueAsDouble(), 
+            0.0,
+            this.getPigeon2().getRoll(true).getValueAsDouble(), 
+            0.0
+        );
+    }
+    
+    private void updateVisionForCamera(String cameraName) {
+        LimelightHelpers.PoseEstimate measurement = LimelightHelpers.getBotPoseEstimate_wpiBlue_MegaTag2(cameraName);
+        if(measurement == null) return;
+        if (measurement.tagCount == 0 || measurement.pose == null) return;
+        addVisionMeasurement(measurement.pose, measurement.timestampSeconds, VecBuilder.fill(0.4, 0.4, 999.0));
+    }
+
+    private void updateVisionMG1(String cameraName){
+        LimelightHelpers.PoseEstimate measurement = LimelightHelpers.getBotPoseEstimate_wpiBlue(cameraName);
+        if(measurement == null) return;
+        if (measurement.tagCount == 0 || measurement.pose == null) return;
+        addVisionMeasurement(measurement.pose, measurement.timestampSeconds, VecBuilder.fill(0.25, 1.0, 3.0));
+    }
+    
+    public void updateYawMG1(){
+        updateVisionMG1(LimelightConstants.LIMELIGHT_1_NAME);
+        updateVisionMG1(LimelightConstants.LIMELIGHT_2_NAME);
     }
 
     private void startSimThread() {

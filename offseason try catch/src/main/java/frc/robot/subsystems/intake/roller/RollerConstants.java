@@ -8,9 +8,9 @@ public class RollerConstants {
     public static final int L_MOTOR_ID = 56;
     public static final int R_MOTOR_ID = 57;
 
-    public static final Double ACTIVE_STATOR_LIMIT = 40.0;
+    public static final Double ACTIVE_STATOR_LIMIT = 70.0;
 
-    public static final Double STATOR_CURRENT_LIMIT = 50.0;
+    public static final Double STATOR_CURRENT_LIMIT = 80.0;
 
     public static final Double CRUISE_VELOCITY = 100.0;
     public static final Double ACCERELATION = 200.0;
@@ -25,9 +25,4 @@ public class RollerConstants {
     public static final Double kD = 0.0;
 
     public static final Double GEAR_RATIO = 1.4;
-    public static final Double FORWARD_LIMIT = 20.5;
-    public static final Double REVERSE_LIMIT = -0.02;
-
-    public static final Boolean FORWARD_LIMIT_ENABLED = false;
-    public static final Boolean REVERSE_LIMIT_ENABLED = false;
 }

@@ -9,6 +9,7 @@ import com.ctre.phoenix6.controls.VoltageOut;
 import com.ctre.phoenix6.hardware.TalonFX;
 import com.ctre.phoenix6.signals.MotorAlignmentValue;
 
+import edu.wpi.first.math.util.Units;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 
 import static frc.robot.subsystems.intake.roller.RollerConstants.*;
@@ -40,11 +41,12 @@ public class Roller {
 
     public void roll() {
         if (current() < ACTIVE_STATOR_LIMIT) {
-            leftMotor.setControl(voltageOut.withOutput(9.0));
+            leftMotor.setControl(voltageOut.withOutput(12.0));
         } else {
             leftMotor.setControl(voltageOut.withOutput(-3.0));
         }
         SmartDashboard.putNumber("intake/roller/current", current());
+        SmartDashboard.putNumber("intake/roller/speed", leftMotor.getVelocity().refresh().getValueAsDouble()*Units.metersToFeet(0.025)*Math.PI);
     }
 
     private Double current() {

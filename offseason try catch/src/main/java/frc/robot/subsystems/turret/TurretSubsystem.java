@@ -55,7 +55,7 @@ public class TurretSubsystem extends Subsystem {
     private final TalonFX turretMotor;
     private final MotionMagicVoltage motionOut;
 
-    private int area = 0;
+    private Double error = 0.0;
 
     public TurretSubsystem() {
         turretMotor = new TalonFX(TurretConstants.MOTOR_ID, "Canivore");
@@ -96,13 +96,13 @@ public class TurretSubsystem extends Subsystem {
         ChassisSpeeds speeds = CommandSwerveDrivetrain.getSwerve().getSpeeds();
 
         relativeTarget.minus(
-                new Translation2d(speeds.vxMetersPerSecond, speeds.vyMetersPerSecond).times(TurretConstants.TimeMaps[area].get(relativeTarget.getNorm())));
+                new Translation2d(speeds.vxMetersPerSecond, speeds.vyMetersPerSecond).times(TurretConstants.TimeMaps[SuperStructure.getInstance().getArea()].get(relativeTarget.getNorm())));
         SuperStructure.getInstance().setNorm(relativeTarget.getNorm());
         return relativeTarget;
     }
 
     private void turn2Target(Translation2d target) {
-        Double error = Math.atan2(target.getY(), target.getX());
+        error = Math.atan2(target.getY(), target.getX());
         error = MathUtil.inputModulus(error, -180.0, 180);
 
         setTurret(error);
@@ -130,5 +130,10 @@ public class TurretSubsystem extends Subsystem {
     @Override
     public void zeroSensors(){
         turretMotor.setPosition(0.0);
+    }
+
+    @Override
+    public Boolean isReady(){
+        return Math.abs(error)<10.0;
     }
 }

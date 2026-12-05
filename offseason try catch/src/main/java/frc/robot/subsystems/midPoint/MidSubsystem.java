@@ -5,14 +5,15 @@
 package frc.robot.subsystems.midPoint;
 
 import com.ctre.phoenix6.controls.Follower;
-import com.ctre.phoenix6.controls.MotionMagicVelocityVoltage;
 import com.ctre.phoenix6.controls.VoltageOut;
 import com.ctre.phoenix6.hardware.TalonFX;
 import com.ctre.phoenix6.signals.MotorAlignmentValue;
 
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import frc.robot.lib.Subsystem;
+import frc.robot.subsystems.hood.HoodSubsystem;
 import frc.robot.subsystems.shooter.ShooterSubsystem;
+import frc.robot.subsystems.turret.TurretSubsystem;
 
 /** Add your docs here. */
 public class MidSubsystem extends Subsystem {
@@ -62,14 +63,14 @@ public class MidSubsystem extends Subsystem {
         feederRMotor.getConfigurator().apply(MidConfig.feederConfig());
 
         feederRMotor.setControl(new Follower(feederLMotor.getDeviceID(), MotorAlignmentValue.Opposed));
-        
+
         voltageOut = new VoltageOut(0.0).withEnableFOC(true);
-        
+
         zeroSensors();
     }
 
     @Override
-    public void writePeriodicOutputs(){
+    public void writePeriodicOutputs() {
         SmartDashboard.putNumber("feeder/current", feederLMotor.getStatorCurrent().refresh().getValueAsDouble());
         SmartDashboard.putNumber("indexer/current", indexerMotor.getStatorCurrent().refresh().getValueAsDouble());
     }
@@ -87,23 +88,29 @@ public class MidSubsystem extends Subsystem {
             }
     };
 
-    private void neutralFeed(){
+    private void neutralFeed() {
         feederLMotor.setControl(voltageOut.withOutput(3.0));
     }
 
-    private void feed(){ // TODO 
-        indexerMotor.setControl(voltageOut.withOutput(10.0));
-        feederLMotor.setControl(voltageOut.withOutput(7.0));
+    private void feed() {
+        //if (ShooterSubsystem.getInstance().isReady() && TurretSubsystem.getInstance().isReady() && HoodSubsystem.getInstance().isReady()) 
+            setVoltage(10.0, 10.0);
+        
+    }
+
+    private void setVoltage(Double indexerV, Double feederV) {
+        indexerMotor.setControl(voltageOut.withOutput(indexerV));
+        feederLMotor.setControl(voltageOut.withOutput(feederV));
     }
 
     @Override
-    public void stop(){
+    public void stop() {
         indexerMotor.stopMotor();
         feederLMotor.stopMotor();
     }
 
     @Override
-    public void zeroSensors(){
+    public void zeroSensors() {
         indexerMotor.setPosition(0.0);
         feederLMotor.setPosition(0.0);
     }
