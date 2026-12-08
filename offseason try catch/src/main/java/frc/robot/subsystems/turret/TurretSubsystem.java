@@ -14,6 +14,8 @@ import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.math.geometry.Transform2d;
 import edu.wpi.first.math.geometry.Translation2d;
 import edu.wpi.first.math.kinematics.ChassisSpeeds;
+import edu.wpi.first.networktables.NetworkTableInstance;
+import edu.wpi.first.networktables.StructPublisher;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import frc.robot.lib.Subsystem;
 import frc.robot.subsystems.SuperStructure;
@@ -52,6 +54,10 @@ public class TurretSubsystem extends Subsystem {
         super.activeStatePeriodic = methods[newState.stateNum][1];
     }
 
+    private final StructPublisher<Pose2d> posePublisher = NetworkTableInstance.getDefault()
+        .getStructTopic("turret/turret pose", Pose2d.struct)
+        .publish();
+
     private final TalonFX turretMotor;
     private final MotionMagicVoltage motionOut;
 
@@ -74,7 +80,7 @@ public class TurretSubsystem extends Subsystem {
 
     public Runnable[][] methods = {
             { // Idle
-                    () -> emptyMethod(),
+                    () -> stop(),
                     () -> emptyMethod(),
                     () -> stop()
             },
@@ -105,11 +111,11 @@ public class TurretSubsystem extends Subsystem {
         error = Math.atan2(target.getY(), target.getX());
         error = MathUtil.inputModulus(error, -180.0, 180);
 
-        setTurret(error);
+        setTurret(error/360.0);
     }
 
     private void setTurret(Double position) {
-        //!turretMotor.setControl(motionOut.withPosition(position));
+        turretMotor.setControl(motionOut.withPosition(position));
     }
 
     public Rotation2d getTurretRotation() {
@@ -118,6 +124,7 @@ public class TurretSubsystem extends Subsystem {
 
     public Pose2d getTurretPose() {
         Pose2d turretPose = CommandSwerveDrivetrain.getSwerve().getPose().transformBy(new Transform2d(TurretConstants.TURRET_OFFSET, getTurretRotation()));
+        posePublisher.set(turretPose);
 
         return turretPose;
     }

@@ -78,6 +78,8 @@ public class CommandSwerveDrivetrain extends TunerSwerveDrivetrain implements Su
         return instance;
     }
 
+    private Double latency = 0.0;
+
     private final SwerveRequest.ApplyRobotSpeeds m_pathApplyRobotSpeeds = new SwerveRequest.ApplyRobotSpeeds();
 
     private void configureAutoBuilder() {
@@ -139,7 +141,7 @@ public class CommandSwerveDrivetrain extends TunerSwerveDrivetrain implements Su
     }
     
     private void updateLimelightOrientation() {
-        double robotYaw = this.getState().Pose.getRotation().getDegrees();
+        double robotYaw = getPose().getRotation().getDegrees();
         double robotAngularVelocity = this.getPigeon2().getAngularVelocityZWorld().getValueAsDouble();
 
         LimelightHelpers.SetRobotOrientation(
@@ -164,6 +166,7 @@ public class CommandSwerveDrivetrain extends TunerSwerveDrivetrain implements Su
         LimelightHelpers.PoseEstimate measurement = LimelightHelpers.getBotPoseEstimate_wpiBlue_MegaTag2(cameraName);
         if(measurement == null) return;
         if (measurement.tagCount == 0 || measurement.pose == null) return;
+        latency = measurement.latency;
         addVisionMeasurement(measurement.pose, measurement.timestampSeconds, VecBuilder.fill(0.4, 0.4, 999.0));
     }
 
@@ -258,7 +261,7 @@ public class CommandSwerveDrivetrain extends TunerSwerveDrivetrain implements Su
                 speeds.vxMetersPerSecond,
                 speeds.vyMetersPerSecond,
                 speeds.omegaRadiansPerSecond,
-                super.getPigeon2().getRotation2d().unaryMinus());
+                getPose().getRotation().unaryMinus());
     }
 
     public int calculateArea() {

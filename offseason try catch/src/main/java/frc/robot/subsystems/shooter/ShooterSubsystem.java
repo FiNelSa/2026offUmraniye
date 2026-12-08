@@ -4,7 +4,6 @@
 
 package frc.robot.subsystems.shooter;
 
-import com.ctre.phoenix6.controls.MotionMagicVelocityVoltage;
 import com.ctre.phoenix6.controls.VelocityVoltage;
 import com.ctre.phoenix6.hardware.TalonFX;
 
@@ -48,7 +47,6 @@ public class ShooterSubsystem extends Subsystem {
     private final TalonFX shooter2Motor;
     private final TalonFX shooter3Motor;
 
-    private final MotionMagicVelocityVoltage velocityOut;
     private final VelocityVoltage velocity;
 
     private Double desiredRPM = 0.0;
@@ -62,7 +60,6 @@ public class ShooterSubsystem extends Subsystem {
         shooter2Motor.getConfigurator().apply(ShooterConfig.config());
         shooter3Motor.getConfigurator().apply(ShooterConfig.config());
 
-        velocityOut = new MotionMagicVelocityVoltage(0.0).withEnableFOC(true);
         velocity = new VelocityVoltage(0.0);
 
         zeroSensors();
@@ -72,6 +69,7 @@ public class ShooterSubsystem extends Subsystem {
     public void writePeriodicOutputs() {
         SmartDashboard.putNumber("shooter/rpm", getRPM() * 60.0);
         SmartDashboard.putNumber("shooter/des rpm", desiredRPM * 60.0);
+        SmartDashboard.putNumber("shooter/current", shooter3Motor.getStatorCurrent().refresh().getValueAsDouble());
     }
 
     public Runnable[][] methods = {

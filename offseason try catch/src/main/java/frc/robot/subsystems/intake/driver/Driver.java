@@ -90,7 +90,11 @@ public class Driver {
 
     public void drive(Double position) {
         leftMotor.setControl(motionOut.withPosition(position));
-        SmartDashboard.putNumber("intake/driver/Current", current());
+    }
+
+    public void writeLogs(){
+        SmartDashboard.putNumber("intake/driver/position", position());
+        SmartDashboard.putNumber("intake/driver/current", current());
     }
 
     private Double current() {

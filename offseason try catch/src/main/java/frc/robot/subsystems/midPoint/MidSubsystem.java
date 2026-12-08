@@ -11,9 +11,9 @@ import com.ctre.phoenix6.signals.MotorAlignmentValue;
 
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import frc.robot.lib.Subsystem;
-import frc.robot.subsystems.hood.HoodSubsystem;
-import frc.robot.subsystems.shooter.ShooterSubsystem;
-import frc.robot.subsystems.turret.TurretSubsystem;
+//import frc.robot.subsystems.hood.HoodSubsystem;
+//import frc.robot.subsystems.shooter.ShooterSubsystem;
+//import frc.robot.subsystems.turret.TurretSubsystem;
 
 /** Add your docs here. */
 public class MidSubsystem extends Subsystem {
@@ -77,7 +77,7 @@ public class MidSubsystem extends Subsystem {
 
     public Runnable[][] methods = {
             { // Idle
-                    () -> stop(),
+                    () -> emptyMethod(),
                     () -> neutralFeed(),
                     () -> stop()
             },

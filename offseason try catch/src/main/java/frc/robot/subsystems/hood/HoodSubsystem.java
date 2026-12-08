@@ -57,6 +57,7 @@ public class HoodSubsystem extends Subsystem {
     @Override
     public void writePeriodicOutputs(){
         SmartDashboard.putNumber("hood/position", hoodMotor.getPosition().refresh().getValueAsDouble());
+        SmartDashboard.putNumber("hood/current", hoodMotor.getStatorCurrent().refresh().getValueAsDouble());
     }
 
     public Runnable[][] methods = {

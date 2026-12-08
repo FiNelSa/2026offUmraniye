@@ -11,7 +11,7 @@ import com.ctre.phoenix6.signals.InvertedValue;
 public class MidConfig {
     public static TalonFXConfiguration feederConfig() {
         TalonFXConfiguration config = new TalonFXConfiguration();
-        config.CurrentLimits.StatorCurrentLimit = MidConstants.IndexerConstants.ACTIVE_STATOR_CURRENT_LIMIT;
+        config.CurrentLimits.StatorCurrentLimit = MidConstants.FeederConstants.STATOR_CURRENT_LIMIT;
         config.OpenLoopRamps.VoltageOpenLoopRampPeriod = 0.3;
         config.MotorOutput.Inverted = InvertedValue.CounterClockwise_Positive;
 

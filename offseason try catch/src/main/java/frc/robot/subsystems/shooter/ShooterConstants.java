@@ -13,7 +13,7 @@ public class ShooterConstants {
     public static final int MOTOR_ID3 = 25;
 
     public static final Double TOLERANCE = 50.0;
-    public static final Double STATOR_CURRENT_LIMIT = 80.0;
+    public static final Double STATOR_CURRENT_LIMIT = 50.0;
 
     public static final Double CRUISE_VELOCITY = 10000.0;
     public static final Double ACCELERATION = 400.0;

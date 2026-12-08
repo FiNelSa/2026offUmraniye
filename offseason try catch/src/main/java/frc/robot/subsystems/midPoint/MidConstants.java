@@ -13,7 +13,7 @@ public class MidConstants {
 
     public static class FeederConstants {
         public static final Double VOLTAGE_OUT = 7.0;
-        public static final Double ACTIVE_STATOR_CURRENT_LIMIT = 30.0;
+        public static final Double STATOR_CURRENT_LIMIT = 70.0;
         public static final Double CRUISE_VELOCITY = 0.0;
         public static final Double ACCELERATION = 400.0;
         public static final Double JERK = 0.0;
@@ -30,7 +30,7 @@ public class MidConstants {
 
     public static class IndexerConstants {
         public static final Double VOLTAGE_OUT = 7.0;
-        public static final Double ACTIVE_STATOR_CURRENT_LIMIT = 40.0;
+        public static final Double ACTIVE_STATOR_CURRENT_LIMIT = 30.0;
         public static final Double CRUISE_VELOCITY = Double.POSITIVE_INFINITY;
         public static final Double ACCELERATION = Double.POSITIVE_INFINITY;
         public static final Double JERK = 0.0;

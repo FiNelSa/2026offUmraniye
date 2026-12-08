@@ -60,10 +60,8 @@ public class Robot extends TimedRobot {
 
     driver.a().onTrue(new InstantCommand(() -> superStructure.changeState(state.intake)));
     driver.b().onTrue(new InstantCommand(() -> superStructure.changeState(state.idle)));
-    driver.rightBumper().onTrue(new InstantCommand(() -> superStructure.changeState(state.shoot)))
-        .onFalse(new InstantCommand(() -> superStructure.changeState(state.idle)));
-    driver.rightTrigger().onTrue(new InstantCommand(() -> superStructure.changeState(state.shootOnTheMove)))
-        .onFalse(new InstantCommand(() -> superStructure.changeState(state.idle)));
+    driver.rightBumper().onTrue(new InstantCommand(() -> superStructure.changeState(state.shoot)));
+    driver.rightTrigger().onTrue(new InstantCommand(() -> superStructure.changeState(state.shootOnTheMove)));
     drivetrain.setDefaultCommand(
         drivetrain.applyRequest(this::driverRequest));
     drivetrain.registerTelemetry(logger::telemeterize);
