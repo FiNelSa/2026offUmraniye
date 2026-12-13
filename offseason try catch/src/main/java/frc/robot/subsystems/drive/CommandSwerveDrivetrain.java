@@ -12,10 +12,12 @@ import com.pathplanner.lib.config.PIDConstants;
 import com.pathplanner.lib.config.RobotConfig;
 import com.pathplanner.lib.controllers.PPHolonomicDriveController;
 
+import edu.wpi.first.math.MathUtil;
 import edu.wpi.first.math.Matrix;
 import edu.wpi.first.math.VecBuilder;
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Rotation2d;
+import edu.wpi.first.math.geometry.Twist2d;
 import edu.wpi.first.math.kinematics.ChassisSpeeds;
 import edu.wpi.first.math.numbers.N1;
 import edu.wpi.first.math.numbers.N3;
@@ -78,7 +80,7 @@ public class CommandSwerveDrivetrain extends TunerSwerveDrivetrain implements Su
         return instance;
     }
 
-    //TODO private Double latency = 0.0;
+    private double latency = 0.0;
 
     private final SwerveRequest.ApplyRobotSpeeds m_pathApplyRobotSpeeds = new SwerveRequest.ApplyRobotSpeeds();
 
@@ -133,51 +135,55 @@ public class CommandSwerveDrivetrain extends TunerSwerveDrivetrain implements Su
                 m_hasAppliedOperatorPerspective = true;
             });
         }
-        
+
         updateLimelightOrientation();
-        
+
         updateVisionMG1(LimelightConstants.LIMELIGHT_1_NAME);
         updateVisionMG1(LimelightConstants.LIMELIGHT_2_NAME);
     }
-    
+
     private void updateLimelightOrientation() {
         double robotYaw = getPose().getRotation().getDegrees();
         double robotAngularVelocity = this.getPigeon2().getAngularVelocityZWorld().getValueAsDouble();
 
         LimelightHelpers.SetRobotOrientation(
-            LimelightConstants.LIMELIGHT_1_NAME, 
-            robotYaw, 
-            robotAngularVelocity, 
-            0, 0, 0, 0
-        );
+                LimelightConstants.LIMELIGHT_1_NAME,
+                robotYaw,
+                robotAngularVelocity,
+                0, 0, 0, 0);
 
         LimelightHelpers.SetRobotOrientation(
-            LimelightConstants.LIMELIGHT_2_NAME, 
-            robotYaw, 
-            robotAngularVelocity, 
-            this.getPigeon2().getPitch(true).getValueAsDouble(), 
-            0.0,
-            this.getPigeon2().getRoll(true).getValueAsDouble(), 
-            0.0
-        );
+                LimelightConstants.LIMELIGHT_2_NAME,
+                robotYaw,
+                robotAngularVelocity,
+                this.getPigeon2().getPitch(true).getValueAsDouble(),
+                0.0,
+                this.getPigeon2().getRoll(true).getValueAsDouble(),
+                0.0);
     }
-    
+
     public void updateVisionForCamera(String cameraName) {
         LimelightHelpers.PoseEstimate measurement = LimelightHelpers.getBotPoseEstimate_wpiBlue_MegaTag2(cameraName);
-        if(measurement == null) return;
-        if (measurement.tagCount == 0 || measurement.pose == null) return;
-        //latency = measurement.latency;
+        if (measurement == null)
+            return;
+        if (measurement.tagCount == 0 || measurement.pose == null)
+            return;
+        // latency = measurement.latency;
         addVisionMeasurement(measurement.pose, measurement.timestampSeconds, VecBuilder.fill(0.4, 0.4, 999.0));
     }
 
-    private void updateVisionMG1(String cameraName){
+    private void updateVisionMG1(String cameraName) {
         LimelightHelpers.PoseEstimate measurement = LimelightHelpers.getBotPoseEstimate_wpiBlue(cameraName);
-        if(measurement == null) return;
-        if (measurement.tagCount == 0 || measurement.pose == null) return;
+        if (measurement == null)
+            return;
+        if (measurement.tagCount == 0 || measurement.pose == null)
+            return;
+
+        latency = MathUtil.clamp(measurement.latency / 1000.0, 0.0, 0.1);
         addVisionMeasurement(measurement.pose, measurement.timestampSeconds, VecBuilder.fill(0.25, 1.0, 3.0));
     }
-    
-    public void updateYawMG1(){
+
+    public void updateYawMG1() {
         updateVisionMG1(LimelightConstants.LIMELIGHT_1_NAME);
         updateVisionMG1(LimelightConstants.LIMELIGHT_2_NAME);
     }
@@ -255,6 +261,14 @@ public class CommandSwerveDrivetrain extends TunerSwerveDrivetrain implements Su
         return super.getState().Pose;
     }
 
+    public Pose2d getPredictedPose() {
+        ChassisSpeeds s = getState().Speeds; // robot-relative, as exp() expects
+        return getPose().exp(new Twist2d(
+                s.vxMetersPerSecond * latency,
+                s.vyMetersPerSecond * latency,
+                s.omegaRadiansPerSecond * latency));
+    }
+
     public ChassisSpeeds getSpeeds() {
         ChassisSpeeds speeds = super.getState().Speeds;
         return ChassisSpeeds.fromFieldRelativeSpeeds(
@@ -271,9 +285,9 @@ public class CommandSwerveDrivetrain extends TunerSwerveDrivetrain implements Su
                 SuperStructure.getInstance().teamBorders[1].getY() > getPose().getY()) {
             return 0;
         } else if (4.0 < getPose().getY()) {
-            return 0;
+            return 1;
         } else {
-            return 0;
+            return 2;
         }
     }
 }

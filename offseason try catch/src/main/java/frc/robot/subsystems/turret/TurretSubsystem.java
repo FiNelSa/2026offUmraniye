@@ -102,28 +102,30 @@ public class TurretSubsystem extends Subsystem {
 
     private Translation2d calculateTarget() {
         target = SuperStructure.getInstance().teamTargets[SuperStructure.getInstance().getArea()];
-        poseArray[0] = getTurretPose();
-        poseArray[1] = new Pose2d(target, new Rotation2d());
-        poseArrayPublisher.set(poseArray);
 
         Translation2d relativeTarget = target.minus(getTurretPose().getTranslation());
 
         ChassisSpeeds speeds = CommandSwerveDrivetrain.getSwerve().getSpeeds();
         SmartDashboard.putNumber("turret/speedx", speeds.vxMetersPerSecond);
         SmartDashboard.putNumber("turret/speedy", speeds.vyMetersPerSecond);
-        SmartDashboard.putNumber("turret/time", TurretConstants.TimeMaps[SuperStructure.getInstance().getArea()].get(relativeTarget.getNorm()));
+        SmartDashboard.putNumber("turret/time",TurretConstants.TimeMaps[SuperStructure.getInstance().getArea()].get(relativeTarget.getNorm()));
+        
+        double tof = TurretConstants.TimeMaps[SuperStructure.getInstance().getArea()]
+                .get(relativeTarget.getNorm());
 
-        relativeTarget.minus(
-                new Translation2d(speeds.vxMetersPerSecond, speeds.vyMetersPerSecond)
-                        .times(TurretConstants.TimeMaps[SuperStructure.getInstance().getArea()].get(relativeTarget.getNorm())));
+        relativeTarget = relativeTarget.minus(
+                new Translation2d(speeds.vxMetersPerSecond, speeds.vyMetersPerSecond).times(tof));
 
         SuperStructure.getInstance().setNorm(relativeTarget.getNorm());
+        poseArray[0] = getTurretPose();
+        poseArray[1] = new Pose2d(relativeTarget.plus(getTurretPose().getTranslation()), new Rotation2d());
+        poseArrayPublisher.set(poseArray);
 
         return relativeTarget;
     }
 
     private void turn2Target(Translation2d target) {
-        Rotation2d heading = CommandSwerveDrivetrain.getSwerve().getPose().getRotation();
+        Rotation2d heading = CommandSwerveDrivetrain.getSwerve().getPredictedPose().getRotation();
         double deg = target.getAngle().minus(heading).getDegrees();
         deg = MathUtil.inputModulus(-deg, -306.0, 54.0);
 
@@ -140,7 +142,7 @@ public class TurretSubsystem extends Subsystem {
     }
 
     public Pose2d getTurretPose() {
-        Pose2d turretPose = CommandSwerveDrivetrain.getSwerve().getPose()
+        Pose2d turretPose = CommandSwerveDrivetrain.getSwerve().getPredictedPose()
                 .transformBy(new Transform2d(TurretConstants.TURRET_OFFSET, getTurretRotation()));
 
         return turretPose;

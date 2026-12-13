@@ -26,21 +26,25 @@ public class HoodConstants {
     public static final Boolean FORWARD_LIMIT_ENABLED = true;
     public static final Boolean REVERSE_LIMIT_ENABLED = true;
 
-    //0.75 --- 0.0
+    // 0.75 --- 0.0
 
     public static InterpolatingDoubleTreeMap[] HoodMaps = { HubHoodMap(), FeedHoodMap(), FeedHoodMap() };
 
     public static InterpolatingDoubleTreeMap HubHoodMap() {
         InterpolatingDoubleTreeMap treeMap = new InterpolatingDoubleTreeMap();
-        treeMap.put(1.3, 0.3);
-        treeMap.put(3.75, 0.3);
+        treeMap.put(1.3, 0.08);
+        treeMap.put(2.0, 0.16);
+        treeMap.put(3.2, 0.28);
+        treeMap.put(3.95, 0.34);
+        treeMap.put(4.95, 0.42);
         return treeMap;
     }
 
     public static InterpolatingDoubleTreeMap FeedHoodMap() {
         InterpolatingDoubleTreeMap treeMap = new InterpolatingDoubleTreeMap();
-        treeMap.put(1.3, 0.3);
-        treeMap.put(3.75, 0.3);
+        treeMap.put(3.75, 0.45);
+        treeMap.put(8.0, 0.60);
+        treeMap.put(16.0, 0.65);
 
         return treeMap;
     }

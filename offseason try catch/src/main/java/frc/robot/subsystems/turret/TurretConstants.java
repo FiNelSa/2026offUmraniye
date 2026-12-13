@@ -21,7 +21,7 @@ public class TurretConstants {
     public static final Double kV = 0.14;
     public static final Double kA = 0.01;
 
-    public static final Double kP = 1000.0;
+    public static final Double kP = 40.0;
     public static final Double kI = 0.0;
     public static final Double kD = 0.0;
 
@@ -39,16 +39,19 @@ public class TurretConstants {
 
     public static InterpolatingDoubleTreeMap HubTimeMap() {
         InterpolatingDoubleTreeMap treeMap = new InterpolatingDoubleTreeMap();
-        treeMap.put(1.3, 1.0);
-        treeMap.put(3.75, 1.0);
+        treeMap.put(1.3, 0.90);
+        treeMap.put(2.5, 1.05);
+        treeMap.put(3.75, 1.20);
+        treeMap.put(4.95, 1.35);
 
         return treeMap;
     }
 
     public static InterpolatingDoubleTreeMap FeederTimeMap() {
         InterpolatingDoubleTreeMap treeMap = new InterpolatingDoubleTreeMap();
-        treeMap.put(1.3, 1.0);
         treeMap.put(3.75, 1.0);
+        treeMap.put(8.0, 1.4);
+        treeMap.put(16.0, 1.8);
 
         return treeMap;
     }

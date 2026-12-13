@@ -33,19 +33,20 @@ public class ShooterConstants {
 
     public static InterpolatingDoubleTreeMap HubRPMMap() {
         InterpolatingDoubleTreeMap treeMap = new InterpolatingDoubleTreeMap();
-        treeMap.put(1.3, 2575.0);
-        treeMap.put(3.2, 2775.0);
-        treeMap.put(3.95, 2925.0);
-        treeMap.put(4.95, 3125.0);
+        treeMap.put(1.3, 2500.0);
+        treeMap.put(2.0, 2600.0);
+        treeMap.put(3.2, 2750.0);
+        treeMap.put(3.95, 2850.0);
+        treeMap.put(4.95, 2900.0);
 
         return treeMap;
     }
 
     public static InterpolatingDoubleTreeMap FeederRPMMap() {
         InterpolatingDoubleTreeMap treeMap = new InterpolatingDoubleTreeMap();
-        treeMap.put(3.75, 2750.0);
-        treeMap.put(8.0, 4000.0);
-        treeMap.put(16.0, 4000.0);
+        treeMap.put(3.75, 2600.0);
+        treeMap.put(8.0, 2900.0);
+        treeMap.put(16.0, 2900.0);
 
         return treeMap;
     }
