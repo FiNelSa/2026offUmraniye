@@ -55,11 +55,11 @@ public class TurretSubsystem extends Subsystem {
     }
 
     private final StructArrayPublisher<Pose2d> poseArrayPublisher = NetworkTableInstance.getDefault()
-        .getTable("SmartDashboard")
-        .getStructArrayTopic("turret/poses", Pose2d.struct)
-        .publish();
+            .getTable("SmartDashboard")
+            .getStructArrayTopic("turret/poses", Pose2d.struct)
+            .publish();
 
-    private Pose2d[] poseArray = new Pose2d[2];    
+    private Pose2d[] poseArray = new Pose2d[2];
 
     private final TalonFX turretMotor;
     private final MotionMagicVoltage motionOut;
@@ -77,7 +77,7 @@ public class TurretSubsystem extends Subsystem {
     }
 
     @Override
-    public void writePeriodicOutputs(){
+    public void writePeriodicOutputs() {
         SmartDashboard.putNumber("turret/position", turretMotor.getPosition().refresh().getValueAsDouble());
         SmartDashboard.putNumber("turret/norm", calculateTarget().getNorm());
         SmartDashboard.putNumber("turret/error", error);
@@ -105,13 +105,17 @@ public class TurretSubsystem extends Subsystem {
         poseArray[0] = getTurretPose();
         poseArray[1] = new Pose2d(target, new Rotation2d());
         poseArrayPublisher.set(poseArray);
-        
+
         Translation2d relativeTarget = target.minus(getTurretPose().getTranslation());
 
-        /*TODO ChassisSpeeds speeds = CommandSwerveDrivetrain.getSwerve().getSpeeds();
+        ChassisSpeeds speeds = CommandSwerveDrivetrain.getSwerve().getSpeeds();
+        SmartDashboard.putNumber("turret/speedx", speeds.vxMetersPerSecond);
+        SmartDashboard.putNumber("turret/speedy", speeds.vyMetersPerSecond);
+        SmartDashboard.putNumber("turret/time", TurretConstants.TimeMaps[SuperStructure.getInstance().getArea()].get(relativeTarget.getNorm()));
 
         relativeTarget.minus(
-                new Translation2d(speeds.vxMetersPerSecond, speeds.vyMetersPerSecond).times(TurretConstants.TimeMaps[SuperStructure.getInstance().getArea()].get(relativeTarget.getNorm())));*/
+                new Translation2d(speeds.vxMetersPerSecond, speeds.vyMetersPerSecond)
+                        .times(TurretConstants.TimeMaps[SuperStructure.getInstance().getArea()].get(relativeTarget.getNorm())));
 
         SuperStructure.getInstance().setNorm(relativeTarget.getNorm());
 
@@ -119,10 +123,12 @@ public class TurretSubsystem extends Subsystem {
     }
 
     private void turn2Target(Translation2d target) {
-        error = Math.toDegrees(Math.atan2(target.getY(), target.getX()));
-        error = MathUtil.inputModulus(error, -306.0, 54);
+        Rotation2d heading = CommandSwerveDrivetrain.getSwerve().getPose().getRotation();
+        double deg = target.getAngle().minus(heading).getDegrees();
+        deg = MathUtil.inputModulus(-deg, -306.0, 54.0);
 
-        setTurret(error/360.0);
+        setTurret(deg / 360.0);
+        error = deg - turretMotor.getPosition().getValueAsDouble() * 360.0;
     }
 
     private void setTurret(Double position) {
@@ -130,27 +136,28 @@ public class TurretSubsystem extends Subsystem {
     }
 
     public Rotation2d getTurretRotation() {
-        return Rotation2d.fromRotations(turretMotor.getPosition().getValueAsDouble());
+        return Rotation2d.fromRotations(-turretMotor.getPosition().getValueAsDouble());
     }
 
     public Pose2d getTurretPose() {
-        Pose2d turretPose = CommandSwerveDrivetrain.getSwerve().getPose().transformBy(new Transform2d(TurretConstants.TURRET_OFFSET, getTurretRotation()));
+        Pose2d turretPose = CommandSwerveDrivetrain.getSwerve().getPose()
+                .transformBy(new Transform2d(TurretConstants.TURRET_OFFSET, getTurretRotation()));
 
         return turretPose;
     }
 
     @Override
-    public void stop(){
+    public void stop() {
         turretMotor.stopMotor();
     }
 
     @Override
-    public void zeroSensors(){
+    public void zeroSensors() {
         turretMotor.setPosition(0.0);
     }
 
     @Override
-    public Boolean isReady(){
-        return Math.abs(error)<10.0;
+    public Boolean isReady() {
+        return Math.abs(error) < 10.0;
     }
 }

@@ -83,7 +83,7 @@ public class HoodSubsystem extends Subsystem {
     }
 
     private void driveHood(Double setpoint){
-        hoodMotor.setControl(motionOut.withPosition(setpoint));
+        //hoodMotor.setControl(motionOut.withPosition(setpoint));
     }
 
     private Double getPosition(){
