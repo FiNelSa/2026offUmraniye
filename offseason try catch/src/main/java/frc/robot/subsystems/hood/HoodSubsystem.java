@@ -62,8 +62,8 @@ public class HoodSubsystem extends Subsystem {
 
     public Runnable[][] methods = {
             { // Idle
-                    () -> driveHood(0.0),
-                    () -> driveHood(0.0),
+                    () -> idleI(),
+                    () -> idleI(),
                     () -> stop()
             },
             { // Shooting
@@ -72,6 +72,10 @@ public class HoodSubsystem extends Subsystem {
                     () -> stop()
             }
     };
+    
+    private void idleI(){
+        driveHood(0.0);
+    }
 
     private void shootP(){
         driveHood(calculatePosition());
@@ -83,7 +87,7 @@ public class HoodSubsystem extends Subsystem {
     }
 
     private void driveHood(Double setpoint){
-        //hoodMotor.setControl(motionOut.withPosition(setpoint));
+        hoodMotor.setControl(motionOut.withPosition(setpoint));
     }
 
     private Double getPosition(){
@@ -102,6 +106,6 @@ public class HoodSubsystem extends Subsystem {
 
     @Override
     public Boolean isReady(){
-        return Math.abs(getPosition()-calculatePosition())<0.5;
+        return Math.abs(getPosition()-calculatePosition())<0.02;
     }
 }

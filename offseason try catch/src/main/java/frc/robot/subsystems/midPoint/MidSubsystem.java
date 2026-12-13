@@ -101,7 +101,7 @@ public class MidSubsystem extends Subsystem {
     }
 
     private void setVoltage(Double indexerV, Double feederV) {
-        //indexerMotor.setControl(voltageOut.withOutput(indexerV));
+        indexerMotor.setControl(voltageOut.withOutput(indexerV));
         feederLMotor.setControl(fVoltageOut.withOutput(feederV));
     }
 

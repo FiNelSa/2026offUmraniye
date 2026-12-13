@@ -70,7 +70,7 @@ public class SuperStructure extends Subsystem {
   }
 
   @Override
-  public void writePeriodicOutputs(){
+  public void writePeriodicOutputs() {
     SmartDashboard.putNumber("State", currentState.stateNum);
   }
 
@@ -150,12 +150,8 @@ public class SuperStructure extends Subsystem {
   }
 
   private void setTeamValues() {
-    if (DriverStation.getAlliance().get() == Alliance.Red) {
-      teamTargets = Constants.FieldConstants.RED_TARGETS;
-      teamBorders = Constants.FieldConstants.RED_AREA_BORDERS;
-    } else {
-      teamTargets = Constants.FieldConstants.BLUE_TARGETS;
-      teamBorders = Constants.FieldConstants.RED_AREA_BORDERS;
-    }
+    boolean red = DriverStation.getAlliance().orElse(Alliance.Blue) == Alliance.Red;
+    teamTargets = red ? Constants.FieldConstants.RED_TARGETS : Constants.FieldConstants.BLUE_TARGETS;
+    teamBorders = red ? Constants.FieldConstants.RED_AREA_BORDERS : Constants.FieldConstants.BLUE_AREA_BORDERS;
   }
 }

@@ -21,7 +21,7 @@ public class TurretConstants {
     public static final Double kV = 0.14;
     public static final Double kA = 0.01;
 
-    public static final Double kP = 40.0;
+    public static final Double kP = 200.0;
     public static final Double kI = 0.0;
     public static final Double kD = 0.0;
 
