@@ -57,7 +57,7 @@ public class IntakeSubsystem extends Subsystem {
           () -> stop()
       },
       {//Shooting
-          () -> emptyMethod(),
+          () -> shootP(),
           () -> shootP(),
           () -> stop()
       },

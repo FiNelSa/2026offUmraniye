@@ -13,9 +13,9 @@ public class TurretConstants {
     public static final Double TOLERANCE = 5.0;
     public static final Double STATOR_CURRENT_LIMIT = 60.0;
 
-    public static final Double CRUISE_VELOCITY = 10000000000.0;
-    public static final Double ACCELERATION = 100000000.0;
-    public static final Double JERK = 1000000000.0;
+    public static final Double CRUISE_VELOCITY = 400.0;
+    public static final Double ACCELERATION = 400.0;
+    public static final Double JERK = 0.0;
 
     public static final Double kS = 0.25;
     public static final Double kV = 0.14;
@@ -33,7 +33,7 @@ public class TurretConstants {
     public static final Boolean FORWARD_LIMIT_ENABLED = true;
     public static final Boolean REVERSE_LIMIT_ENABLED = true;
 
-    public static final Translation2d TURRET_OFFSET = new Translation2d(0.137, -0.136);
+    public static final Translation2d TURRET_OFFSET = new Translation2d(-0.137, -0.136);
 
     public static InterpolatingDoubleTreeMap[] TimeMaps = { HubTimeMap(), FeederTimeMap(), FeederTimeMap() };
 

@@ -78,7 +78,7 @@ public class CommandSwerveDrivetrain extends TunerSwerveDrivetrain implements Su
         return instance;
     }
 
-    private Double latency = 0.0;
+    //TODO private Double latency = 0.0;
 
     private final SwerveRequest.ApplyRobotSpeeds m_pathApplyRobotSpeeds = new SwerveRequest.ApplyRobotSpeeds();
 
@@ -136,8 +136,8 @@ public class CommandSwerveDrivetrain extends TunerSwerveDrivetrain implements Su
         
         updateLimelightOrientation();
         
-        updateVisionForCamera(LimelightConstants.LIMELIGHT_1_NAME);
-        updateVisionForCamera(LimelightConstants.LIMELIGHT_2_NAME);
+        updateVisionMG1(LimelightConstants.LIMELIGHT_1_NAME);
+        updateVisionMG1(LimelightConstants.LIMELIGHT_2_NAME);
     }
     
     private void updateLimelightOrientation() {
@@ -162,11 +162,11 @@ public class CommandSwerveDrivetrain extends TunerSwerveDrivetrain implements Su
         );
     }
     
-    private void updateVisionForCamera(String cameraName) {
+    public void updateVisionForCamera(String cameraName) {
         LimelightHelpers.PoseEstimate measurement = LimelightHelpers.getBotPoseEstimate_wpiBlue_MegaTag2(cameraName);
         if(measurement == null) return;
         if (measurement.tagCount == 0 || measurement.pose == null) return;
-        latency = measurement.latency;
+        //latency = measurement.latency;
         addVisionMeasurement(measurement.pose, measurement.timestampSeconds, VecBuilder.fill(0.4, 0.4, 999.0));
     }
 
@@ -271,9 +271,9 @@ public class CommandSwerveDrivetrain extends TunerSwerveDrivetrain implements Su
                 SuperStructure.getInstance().teamBorders[1].getY() > getPose().getY()) {
             return 0;
         } else if (4.0 < getPose().getY()) {
-            return 1;
+            return 0;
         } else {
-            return 2;
+            return 0;
         }
     }
 }

@@ -9,9 +9,9 @@ import com.ctre.phoenix6.controls.VoltageOut;
 import com.ctre.phoenix6.hardware.TalonFX;
 import com.ctre.phoenix6.signals.MotorAlignmentValue;
 
+import edu.wpi.first.math.filter.Debouncer;
+import edu.wpi.first.wpilibj.Timer;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
-
-import static frc.robot.subsystems.intake.roller.RollerConstants.*;
 
 /** Add your docs here. */
 public class Roller {
@@ -27,6 +27,8 @@ public class Roller {
     private final TalonFX rightMotor;
     private final VoltageOut voltageOut;
 
+    private final Timer jamTimer;
+
     public Roller() {
         leftMotor = new TalonFX(RollerConstants.L_MOTOR_ID, "Canivore");
         rightMotor = new TalonFX(RollerConstants.R_MOTOR_ID, "Canivore");
@@ -36,17 +38,36 @@ public class Roller {
 
         rightMotor.setControl(new Follower(leftMotor.getDeviceID(), MotorAlignmentValue.Opposed));
         voltageOut = new VoltageOut(0.0).withEnableFOC(true);
+
+        jamTimer = new Timer();
+        jamTimer.stop();
+        jamTimer.reset();
     }
+
+    private final Debouncer jamDebouncer = new Debouncer(1.0, Debouncer.DebounceType.kRising);
+    private final Timer unjamTimer = new Timer();
+    private boolean jammed = false;
 
     public void roll() {
-        if (current() < ACTIVE_STATOR_LIMIT) {
-            leftMotor.setControl(voltageOut.withOutput(12.0));
-        } else {
-            leftMotor.setControl(voltageOut.withOutput(-3.0));
+        if (jamDebouncer.calculate(!jammed && current() > RollerConstants.ACTIVE_STATOR_LIMIT)) {
+            jammed = true;
+            unjamTimer.restart();
         }
+
+        if (jammed && unjamTimer.hasElapsed(RollerConstants.ACTIVE_STATOR_LIMIT)) {
+            jammed = false;
+        }
+
+        leftMotor.setControl(voltageOut.withOutput(jammed ? -5.0 : 5.0));
     }
 
-    public void writeLogs(){
+    public void stop() {
+        jammed = false;
+        jamDebouncer.calculate(false); // clear pending detection
+        leftMotor.stopMotor();
+    }
+
+    public void writeLogs() {
         SmartDashboard.putNumber("intake/roller/current", current());
         SmartDashboard.putNumber("intake/roller/speed", leftMotor.getVelocity().refresh().getValueAsDouble());
     }
@@ -55,15 +76,11 @@ public class Roller {
         return leftMotor.getStatorCurrent().refresh().getValueAsDouble();
     }
 
-    public Double getPosition(){
+    public Double getPosition() {
         return leftMotor.getPosition().refresh().getValueAsDouble();
     }
 
-    public void stop(){
-        leftMotor.stopMotor();
-    }
-
-    public void zeroSensors(){
+    public void zeroSensors() {
         leftMotor.setPosition(0.0);
     }
 }

@@ -22,7 +22,7 @@ public final class Constants {
     private static final Translation2d BLUE_HUB = new Translation2d(4.6, 4);
     private static final Translation2d BLUE_FEEDING_1 = new Translation2d(2, 2);
     private static final Translation2d BLUE_FEEDING_2 = new Translation2d(2, 6);
-    public static final Translation2d[] BLUE_AREA_BORDERS = { new Translation2d(-2, -1), new Translation2d(5.5, 9) };
+    public static final Translation2d[] BLUE_AREA_BORDERS = { new Translation2d(-2, -1), new Translation2d(5.5, 9)};
     public static final Translation2d[] BLUE_TARGETS = { BLUE_HUB, BLUE_FEEDING_1, BLUE_FEEDING_2 };
   }
 

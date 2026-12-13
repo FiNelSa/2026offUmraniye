@@ -140,7 +140,9 @@ public class SuperStructure extends Subsystem {
   }
 
   public int getArea() {
-    return CommandSwerveDrivetrain.getSwerve().calculateArea();
+    int area = CommandSwerveDrivetrain.getSwerve().calculateArea();
+    SmartDashboard.putNumber("area", area);
+    return area;
   }
 
   public Double getNorm() {

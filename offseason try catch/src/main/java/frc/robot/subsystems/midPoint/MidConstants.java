@@ -12,36 +12,34 @@ public class MidConstants {
     public static final int INDEXER_ID = 52;
 
     public static class FeederConstants {
-        public static final Double VOLTAGE_OUT = 7.0;
         public static final Double STATOR_CURRENT_LIMIT = 70.0;
-        public static final Double CRUISE_VELOCITY = 0.0;
-        public static final Double ACCELERATION = 400.0;
+        public static final Double CRUISE_VELOCITY = 50.0;
+        public static final Double ACCELERATION = 50.0;
         public static final Double JERK = 0.0;
 
         public static final Double kS = 0.25;
-        public static final Double kV = 0.119;
+        public static final Double kV = 0.12;
         public static final Double kA = 0.01;
 
-        public static final Double kP = 0.01;
-        public static final Double kI = 0.01;
-        public static final Double kD = 0.01;
+        public static final Double kP = 5.0;
+        public static final Double kI = 0.0;
+        public static final Double kD = 0.0;
         public static final Double GEAR_RATIO = 2.0;
     }
 
     public static class IndexerConstants {
-        public static final Double VOLTAGE_OUT = 7.0;
-        public static final Double ACTIVE_STATOR_CURRENT_LIMIT = 30.0;
-        public static final Double CRUISE_VELOCITY = Double.POSITIVE_INFINITY;
-        public static final Double ACCELERATION = Double.POSITIVE_INFINITY;
+        public static final Double ACTIVE_STATOR_CURRENT_LIMIT = 70.0;
+        public static final Double CRUISE_VELOCITY = 50.0;
+        public static final Double ACCELERATION = 50.0;
         public static final Double JERK = 0.0;
 
         public static final Double kS = 0.25;
-        public static final Double kV = 0.119;
+        public static final Double kV = 0.12;
         public static final Double kA = 0.01;
 
-        public static final Double kP = 0.01;
-        public static final Double kI = 0.01;
-        public static final Double kD = 0.01;
+        public static final Double kP = 5.0;
+        public static final Double kI = 0.0;
+        public static final Double kD = 0.0;
         public static final Double GEAR_RATIO = 2.0;
   }
 }
