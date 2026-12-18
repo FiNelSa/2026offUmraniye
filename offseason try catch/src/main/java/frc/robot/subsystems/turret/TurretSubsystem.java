@@ -74,6 +74,7 @@ public class TurretSubsystem extends Subsystem {
         motionOut = new MotionMagicVoltage(0.0).withEnableFOC(true);
 
         zeroSensors();
+        super.activeStatePeriodic = methods[currentState.stateNum][1];
     }
 
     @Override
@@ -134,7 +135,7 @@ public class TurretSubsystem extends Subsystem {
     }
 
     private void setTurret(Double position) {
-        turretMotor.setControl(motionOut.withPosition(position));
+        //turretMotor.setControl(motionOut.withPosition(position));
     }
 
     public Rotation2d getTurretRotation() {
@@ -160,6 +161,7 @@ public class TurretSubsystem extends Subsystem {
 
     @Override
     public Boolean isReady() {
-        return Math.abs(error) < 10.0;
+        //return Math.abs(error) < 5.0;
+        return true;
     }
 }

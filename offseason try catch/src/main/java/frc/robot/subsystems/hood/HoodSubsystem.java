@@ -45,6 +45,7 @@ public class HoodSubsystem extends Subsystem {
 
     private final TalonFX hoodMotor;
     private final MotionMagicVoltage motionOut;
+    private Double setpoint = 0.0;
 
     public HoodSubsystem(){
         hoodMotor = new TalonFX(HoodConstants.MOTOR_ID, "Canivore");
@@ -52,18 +53,20 @@ public class HoodSubsystem extends Subsystem {
         
         motionOut = new MotionMagicVoltage(0.0).withEnableFOC(true);
         zeroSensors();
+        super.activeStatePeriodic = methods[currentState.stateNum][1];
     }
 
     @Override
     public void writePeriodicOutputs(){
         SmartDashboard.putNumber("hood/position", hoodMotor.getPosition().refresh().getValueAsDouble());
+        SmartDashboard.putNumber("hood/setpoint", setpoint);
         SmartDashboard.putNumber("hood/current", hoodMotor.getStatorCurrent().refresh().getValueAsDouble());
     }
 
     public Runnable[][] methods = {
             { // Idle
-                    () -> idleI(),
-                    () -> idleI(),
+                    () -> shootP(),
+                    () -> shootP(),
                     () -> stop()
             },
             { // Shooting
@@ -82,7 +85,7 @@ public class HoodSubsystem extends Subsystem {
     }
 
     private Double calculatePosition(){
-        Double setpoint = HoodConstants.HoodMaps[SuperStructure.getInstance().getArea()].get(SuperStructure.getInstance().getNorm());
+        //Double setpoint = HoodConstants.HoodMaps[SuperStructure.getInstance().getArea()].get(SuperStructure.getInstance().getNorm());
         return setpoint;
     }
 
@@ -92,6 +95,17 @@ public class HoodSubsystem extends Subsystem {
 
     private Double getPosition(){
         return hoodMotor.getPosition().refresh().getValueAsDouble();
+    }
+
+    public void setHood(Boolean up){
+        if (up) {
+            setpoint += 0.025;
+        }else { 
+            setpoint -= 0.025;
+        }
+        if (setpoint<0.0) {
+            setpoint = 0.0;
+        }
     }
 
     @Override
@@ -106,6 +120,6 @@ public class HoodSubsystem extends Subsystem {
 
     @Override
     public Boolean isReady(){
-        return Math.abs(getPosition()-calculatePosition())<0.02;
+        return Math.abs(getPosition()-setpoint)<0.02;
     }
 }

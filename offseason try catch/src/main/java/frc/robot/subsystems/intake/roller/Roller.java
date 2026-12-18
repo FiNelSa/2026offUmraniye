@@ -44,7 +44,7 @@ public class Roller {
         jamTimer.reset();
     }
 
-    private final Debouncer jamDebouncer = new Debouncer(1.0, Debouncer.DebounceType.kRising);
+    private final Debouncer jamDebouncer = new Debouncer(0.5, Debouncer.DebounceType.kRising);
     private final Timer unjamTimer = new Timer();
     private boolean jammed = false;
 
@@ -54,11 +54,11 @@ public class Roller {
             unjamTimer.restart();
         }
 
-        if (jammed && unjamTimer.hasElapsed(RollerConstants.ACTIVE_STATOR_LIMIT)) {
+        if (jammed && unjamTimer.hasElapsed(0.2)) {
             jammed = false;
         }
 
-        leftMotor.setControl(voltageOut.withOutput(jammed ? -10.0 : 10.0));
+        leftMotor.setControl(voltageOut.withOutput(jammed ? -5.0 : 10.0));
     }
 
     public void stop() {

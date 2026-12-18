@@ -31,21 +31,16 @@ public class HoodConstants {
     public static InterpolatingDoubleTreeMap[] HoodMaps = { HubHoodMap(), FeedHoodMap(), FeedHoodMap() };
 
     public static InterpolatingDoubleTreeMap HubHoodMap() {
-        InterpolatingDoubleTreeMap treeMap = new InterpolatingDoubleTreeMap();
-        treeMap.put(1.3, 0.08);
-        treeMap.put(2.0, 0.16);
-        treeMap.put(3.2, 0.28);
-        treeMap.put(3.95, 0.34);
-        treeMap.put(4.95, 0.42);
-        return treeMap;
+        InterpolatingDoubleTreeMap HUB_ROT = new InterpolatingDoubleTreeMap();
+        HUB_ROT.put(0.75, 0.1769); // launch 74.0 deg, hit chance 100 %, speed tolerance 7.0 %
+        HUB_ROT.put(3.0, 0.250); // launch 74.0 deg, hit chance 100 %, speed tolerance 7.0 %
+        return HUB_ROT;
     }
 
     public static InterpolatingDoubleTreeMap FeedHoodMap() {
-        InterpolatingDoubleTreeMap treeMap = new InterpolatingDoubleTreeMap();
-        treeMap.put(3.75, 0.45);
-        treeMap.put(8.0, 0.60);
-        treeMap.put(16.0, 0.65);
+        InterpolatingDoubleTreeMap FREE_ROT = new InterpolatingDoubleTreeMap();
+        FREE_ROT.put(3.0, 0.15); // launch 40.5 deg, hit chance 100 %, speed tolerance 11.5 %
 
-        return treeMap;
+        return FREE_ROT;
     }
 }

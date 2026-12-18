@@ -15,6 +15,7 @@ public class DriverConstants {
     public static final int OPEN_INDEX = 3;
 
     public static final Double ACTIVE_STATOR_LIMIT = 40.0;
+    public static final Double JAM_DEBOUNCE_SECONDS = 0.2;
 
     public static final Double STATOR_CURRENT_LIMIT = 50.0;
 

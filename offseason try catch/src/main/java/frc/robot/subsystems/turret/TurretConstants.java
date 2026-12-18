@@ -38,21 +38,72 @@ public class TurretConstants {
     public static InterpolatingDoubleTreeMap[] TimeMaps = { HubTimeMap(), FeederTimeMap(), FeederTimeMap() };
 
     public static InterpolatingDoubleTreeMap HubTimeMap() {
-        InterpolatingDoubleTreeMap treeMap = new InterpolatingDoubleTreeMap();
-        treeMap.put(1.3, 0.90);
-        treeMap.put(2.5, 1.05);
-        treeMap.put(3.75, 1.20);
-        treeMap.put(4.95, 1.35);
+        InterpolatingDoubleTreeMap HUB_TIME_TO_TARGET = new InterpolatingDoubleTreeMap();
+        HUB_TIME_TO_TARGET.put(0.75, 0.7997);
+        HUB_TIME_TO_TARGET.put(1.00, 0.8362);
+        HUB_TIME_TO_TARGET.put(1.25, 0.8627);
+        HUB_TIME_TO_TARGET.put(1.50, 0.8822);
+        HUB_TIME_TO_TARGET.put(1.75, 0.8966);
+        HUB_TIME_TO_TARGET.put(2.00, 0.9069);
+        HUB_TIME_TO_TARGET.put(2.25, 0.9273);
+        HUB_TIME_TO_TARGET.put(2.50, 0.9843);
+        HUB_TIME_TO_TARGET.put(2.75, 1.0387);
+        HUB_TIME_TO_TARGET.put(3.00, 1.0909);
+        HUB_TIME_TO_TARGET.put(3.25, 1.1412);
+        HUB_TIME_TO_TARGET.put(3.50, 1.1899);
+        HUB_TIME_TO_TARGET.put(3.75, 1.2372);
+        HUB_TIME_TO_TARGET.put(4.00, 1.2188);
+        HUB_TIME_TO_TARGET.put(4.25, 1.2158);
+        HUB_TIME_TO_TARGET.put(4.50, 1.2565);
+        HUB_TIME_TO_TARGET.put(4.75, 1.2657);
+        HUB_TIME_TO_TARGET.put(5.00, 1.2886);
+        HUB_TIME_TO_TARGET.put(5.25, 1.2661);
+        HUB_TIME_TO_TARGET.put(5.50, 1.2442);
+        HUB_TIME_TO_TARGET.put(5.75, 1.2227);
+        HUB_TIME_TO_TARGET.put(6.00, 1.2014);
+        HUB_TIME_TO_TARGET.put(6.25, 1.1801);
+        HUB_TIME_TO_TARGET.put(6.50, 1.2087);
+        HUB_TIME_TO_TARGET.put(6.75, 1.2368);
+        HUB_TIME_TO_TARGET.put(7.00, 1.2646);
+        HUB_TIME_TO_TARGET.put(7.25, 1.2920);
+        HUB_TIME_TO_TARGET.put(7.50, 1.3190);
+        HUB_TIME_TO_TARGET.put(7.75, 1.3457);
+        HUB_TIME_TO_TARGET.put(8.00, 1.3720);
 
-        return treeMap;
+        return HUB_TIME_TO_TARGET;
     }
 
     public static InterpolatingDoubleTreeMap FeederTimeMap() {
-        InterpolatingDoubleTreeMap treeMap = new InterpolatingDoubleTreeMap();
-        treeMap.put(3.75, 1.0);
-        treeMap.put(8.0, 1.4);
-        treeMap.put(16.0, 1.8);
+        InterpolatingDoubleTreeMap FREE_TIME_TO_TARGET = new InterpolatingDoubleTreeMap();
+        FREE_TIME_TO_TARGET.put(0.50, 0.4841);
+        FREE_TIME_TO_TARGET.put(1.00, 0.5059);
+        FREE_TIME_TO_TARGET.put(1.50, 0.5882);
+        FREE_TIME_TO_TARGET.put(2.00, 0.6614);
+        FREE_TIME_TO_TARGET.put(2.50, 0.7282);
+        FREE_TIME_TO_TARGET.put(3.00, 0.7903);
+        FREE_TIME_TO_TARGET.put(3.50, 0.8488);
+        FREE_TIME_TO_TARGET.put(4.00, 0.9042);
+        FREE_TIME_TO_TARGET.put(4.50, 0.9573);
+        FREE_TIME_TO_TARGET.put(5.00, 1.0082);
+        FREE_TIME_TO_TARGET.put(5.50, 1.0575);
+        FREE_TIME_TO_TARGET.put(6.00, 1.1053);
+        FREE_TIME_TO_TARGET.put(6.50, 1.1517);
+        FREE_TIME_TO_TARGET.put(7.00, 1.1971);
+        FREE_TIME_TO_TARGET.put(7.50, 1.2414);
+        FREE_TIME_TO_TARGET.put(8.00, 1.2848);
+        FREE_TIME_TO_TARGET.put(8.50, 1.3275);
+        FREE_TIME_TO_TARGET.put(9.00, 1.3695);
+        FREE_TIME_TO_TARGET.put(9.50, 1.4108);
+        FREE_TIME_TO_TARGET.put(10.00, 1.4515);
+        FREE_TIME_TO_TARGET.put(10.50, 1.4918);
+        FREE_TIME_TO_TARGET.put(11.00, 1.5315);
+        FREE_TIME_TO_TARGET.put(11.50, 1.5709);
+        FREE_TIME_TO_TARGET.put(12.00, 1.6098);
+        FREE_TIME_TO_TARGET.put(12.50, 1.6485);
+        FREE_TIME_TO_TARGET.put(13.00, 1.7305);
+        FREE_TIME_TO_TARGET.put(13.50, 1.7849);
+        FREE_TIME_TO_TARGET.put(14.00, 1.8085);
 
-        return treeMap;
+        return FREE_TIME_TO_TARGET;
     }
 }

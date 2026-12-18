@@ -9,7 +9,7 @@ import com.ctre.phoenix6.hardware.TalonFX;
 
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import frc.robot.lib.Subsystem;
-import frc.robot.subsystems.SuperStructure;
+//import frc.robot.subsystems.SuperStructure;
 
 /** Add your docs here. */
 public class ShooterSubsystem extends Subsystem {
@@ -60,9 +60,10 @@ public class ShooterSubsystem extends Subsystem {
         shooter2Motor.getConfigurator().apply(ShooterConfig.config());
         shooter3Motor.getConfigurator().apply(ShooterConfig.config());
 
-        velocity = new VelocityVoltage(0.0);
+        velocity = new VelocityVoltage(0.0).withEnableFOC(true);
 
         zeroSensors();
+        super.activeStatePeriodic = methods[currentState.stateNum][1];
     }
 
     @Override
@@ -87,8 +88,9 @@ public class ShooterSubsystem extends Subsystem {
     };
 
     private void shoot() {
-        desiredRPM = ShooterConstants.RPMMaps[SuperStructure.getInstance().getArea()]
-                .get(SuperStructure.getInstance().getNorm()) / 60.0;
+        /*desiredRPM = ShooterConstants.RPMMaps[SuperStructure.getInstance().getArea()]
+                .get(SuperStructure.getInstance().getNorm());*/
+        desiredRPM = 30.0;
         revUp(desiredRPM);
         //SmartDashboard.putNumber("shooter/rpm", getSpeed() * 60.0);
     }
@@ -100,7 +102,7 @@ public class ShooterSubsystem extends Subsystem {
     }
 
     public Double getRPM() {
-        return shooter3Motor.getVelocity().refresh().getValueAsDouble();
+        return -shooter3Motor.getVelocity().refresh().getValueAsDouble();
     }
 
     public Double getDesRpm(){
@@ -121,6 +123,6 @@ public class ShooterSubsystem extends Subsystem {
 
     @Override 
     public Boolean isReady(){
-        return Math.abs(getRPM()-getDesRpm())<20.0;
+        return Math.abs(getRPM()-getDesRpm())<5.0;
     }
 }

@@ -11,6 +11,7 @@ import com.ctre.phoenix6.controls.MotionMagicVoltage;
 import com.ctre.phoenix6.hardware.TalonFX;
 import com.ctre.phoenix6.signals.MotorAlignmentValue;
 
+import edu.wpi.first.math.filter.Debouncer;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 
 /** Add your docs here. */
@@ -44,10 +45,12 @@ public class Driver {
         this.index = index;
     }
 
+    private final Debouncer jamDebouncer = new Debouncer(JAM_DEBOUNCE_SECONDS, Debouncer.DebounceType.kRising);
+
     public void drive2Target() {
-        boolean underLimit = true;
-        if (ACTIVE_STATOR_LIMIT < current())
-            underLimit = false;
+        // same check as before, but the over-limit current must persist for
+        // JAM_DEBOUNCE_SECONDS so acceleration spikes don't trigger the reverse
+        boolean underLimit = !jamDebouncer.calculate(ACTIVE_STATOR_LIMIT < current());
 
         if (index == OPEN_INDEX) {
             if (underLimit)
@@ -101,6 +104,7 @@ public class Driver {
     }
 
     public void stop() {
+        jamDebouncer.calculate(false); // clear pending detection
         leftMotor.stopMotor();
     }
 

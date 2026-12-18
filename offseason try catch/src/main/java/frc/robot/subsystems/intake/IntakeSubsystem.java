@@ -46,17 +46,17 @@ public class IntakeSubsystem extends Subsystem {
   private final Roller roller;
 
   public Runnable[][] methods = {
-      {//Close
+      { // Close
           () -> closeI(),
           () -> driveIntake(),
           () -> stop()
       },
-      {//Intaking
+      { // Intaking
           () -> intakeI(),
           () -> intakeP(),
           () -> stop()
       },
-      {//Shooting
+      { // Shooting
           () -> shootP(),
           () -> shootP(),
           () -> stop()
@@ -67,54 +67,56 @@ public class IntakeSubsystem extends Subsystem {
     driver = Driver.getInstance();
     roller = Roller.getInstance();
     zeroSensors();
+    super.activeStatePeriodic = methods[currentState.stateNum][1];
   }
 
   @Override
-  public void writePeriodicOutputs(){
+  public void writePeriodicOutputs() {
     roller.writeLogs();
     driver.writeLogs();
   }
 
-  private void closeI(){
+  private void closeI() {
     setTarget(DriverConstants.HALF_OPEN_INDEX);
     roller.stop();
     driveIntake();
   }
 
-  private void intakeI(){
+  private void intakeI() {
     setTarget(DriverConstants.OPEN_INDEX);
     driveIntake();
   }
 
-  private void intakeP(){
+  private void intakeP() {
     driveIntake();
-    if(driver.isReady()) rollIntake();
+    if (driver.isReady())
+      rollIntake();
   }
 
-  private void shootP(){
+  private void shootP() {
     driver.shake();
   }
 
-  private void setTarget(int index){
+  private void setTarget(int index) {
     driver.setIndex(index);
   }
 
-  private void driveIntake(){
+  private void driveIntake() {
     driver.drive2Target();
   }
 
-  private void rollIntake(){
+  private void rollIntake() {
     roller.roll();
   }
 
   @Override
-  public void stop(){
+  public void stop() {
     driver.stop();
     roller.stop();
   }
 
   @Override
-  public void zeroSensors(){
+  public void zeroSensors() {
     driver.zeroSensors();
     roller.zeroSensors();
   }

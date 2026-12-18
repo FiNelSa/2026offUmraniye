@@ -23,6 +23,7 @@ import frc.robot.subsystems.SuperStructure;
 import frc.robot.subsystems.SuperStructure.state;
 import frc.robot.subsystems.drive.CommandSwerveDrivetrain;
 import frc.robot.subsystems.drive.generated.TunerConstants;
+import frc.robot.subsystems.hood.HoodSubsystem;
 
 public class Robot extends TimedRobot {
   private double MaxSpeed = 1.0 * TunerConstants.kSpeedAt12Volts.in(MetersPerSecond); // kSpeedAt12Volts desired top
@@ -60,8 +61,12 @@ public class Robot extends TimedRobot {
 
     driver.a().onTrue(new InstantCommand(() -> superStructure.changeState(state.intake)));
     driver.b().onTrue(new InstantCommand(() -> superStructure.changeState(state.idle)));
+
     driver.rightBumper().onTrue(new InstantCommand(() -> superStructure.changeState(state.shoot)));
     driver.rightTrigger().onTrue(new InstantCommand(() -> superStructure.changeState(state.shootOnTheMove)));
+
+    driver.y().onTrue(new InstantCommand(()-> HoodSubsystem.getInstance().setHood(true)));
+    driver.x().onTrue(new InstantCommand(()-> HoodSubsystem.getInstance().setHood(false)));
 
     drivetrain.setDefaultCommand(
         drivetrain.applyRequest(this::driverRequest));
@@ -71,8 +76,8 @@ public class Robot extends TimedRobot {
 
   private SwerveRequest driverRequest() {
     var currentState = SuperStructure.getInstance().getState();
-    if (currentState == state.shoot || driver.x().getAsBoolean())
-      return brake;
+    //if (currentState == state.shoot || driver.x().getAsBoolean())
+      //return brake;
 
     double scale = 1.0;
     if (currentState == state.shootOnTheMove)
