@@ -28,6 +28,12 @@ public class MidConfig {
         config.Slot0.kD = MidConstants.FeederConstants.kD;
 
         config.Feedback.SensorToMechanismRatio = MidConstants.FeederConstants.GEAR_RATIO;
+        config.CurrentLimits.StatorCurrentLimitEnable = true;
+        config.CurrentLimits.StatorCurrentLimit = 100.0; // torque; was 70
+        config.CurrentLimits.SupplyCurrentLimitEnable = true;
+        config.CurrentLimits.SupplyCurrentLimit = 60.0;
+        config.CurrentLimits.SupplyCurrentLowerLimit = 50.0; // default is 40 after 1 s
+        config.CurrentLimits.SupplyCurrentLowerTime = 1.0;
         return config;
     }
 
@@ -50,6 +56,12 @@ public class MidConfig {
         config.Slot0.kD = MidConstants.IndexerConstants.kD;
 
         config.Feedback.SensorToMechanismRatio = MidConstants.IndexerConstants.GEAR_RATIO;
+        config.CurrentLimits.StatorCurrentLimitEnable = true;
+        config.CurrentLimits.StatorCurrentLimit = 100.0; // torque; was 70
+        config.CurrentLimits.SupplyCurrentLimitEnable = true;
+        config.CurrentLimits.SupplyCurrentLimit = 60.0;
+        config.CurrentLimits.SupplyCurrentLowerLimit = 50.0; // default is 40 after 1 s
+        config.CurrentLimits.SupplyCurrentLowerTime = 1.0;
         return config;
     }
 }

@@ -76,11 +76,11 @@ public class Driver {
     }
 
     public void drive() {
-        //leftMotor.setControl(motionOut.withPosition(SETPOINTS[index]));
+        leftMotor.setControl(motionOut.withPosition(SETPOINTS[index]));
     }
 
     public void drive(Double position) {
-        //leftMotor.setControl(motionOut.withPosition(position));
+        leftMotor.setControl(motionOut.withPosition(position));
     }
 
     public void writeLogs() {

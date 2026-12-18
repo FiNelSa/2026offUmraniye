@@ -58,7 +58,7 @@ public class Roller {
             jammed = false;
         }
 
-        leftMotor.setControl(voltageOut.withOutput(jammed ? -5.0 : 5.0));
+        leftMotor.setControl(voltageOut.withOutput(jammed ? -10.0 : 10.0));
     }
 
     public void stop() {

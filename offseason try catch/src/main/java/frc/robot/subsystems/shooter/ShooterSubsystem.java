@@ -89,7 +89,7 @@ public class ShooterSubsystem extends Subsystem {
     private void shoot() {
         desiredRPM = ShooterConstants.RPMMaps[SuperStructure.getInstance().getArea()]
                 .get(SuperStructure.getInstance().getNorm()) / 60.0;
-        //TODO revUp(desiredRPM);
+        revUp(desiredRPM);
         //SmartDashboard.putNumber("shooter/rpm", getSpeed() * 60.0);
     }
 
